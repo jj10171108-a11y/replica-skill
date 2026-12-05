@@ -13,14 +13,16 @@ import * as cook from './games/cook.js';
 import * as match from './games/match.js';
 import * as mole from './games/mole.js';
 import * as blank from './games/blank.js';
+import * as shadow from './games/shadow.js';
+import * as train from './games/train.js';
+import * as stones from './games/stones.js';
 import * as boss from './games/boss.js';
 import { openParent } from './parent.js';
 
-const GAMES = { balloon, merge, trace, cook, match, mole, blank };
+const GAMES = { balloon, merge, trace, cook, match, mole, blank, shadow, train, stones };
 // 섬을 열 때마다 새로운 종류의 게임이 문에 추가된다
-const UNLOCK_ISLAND = { balloon: 1, merge: 1, trace: 1, cook: 2, match: 2, mole: 3, blank: 4 };
-const DOOR_IMG = { mole: 'balloon', blank: 'cook' }, DOOR_FILTER = { mole: 'hue-rotate(95deg) saturate(1.2)', blank: 'hue-rotate(200deg) saturate(1.2)' };
-const GAME_NAME = { balloon: '소리 풍선', merge: '글자 합체', trace: '별빛 쓰기', cook: '낱말 요리', match: '짝꿍 찾기', mole: '요정 잡기', blank: '빈칸 채우기' };
+const UNLOCK_ISLAND = { balloon: 1, merge: 1, trace: 1, cook: 2, match: 2, mole: 3, blank: 4, shadow: 4, train: 5, stones: 5 };
+const GAME_NAME = { balloon: '소리 풍선', merge: '글자 합체', trace: '별빛 쓰기', cook: '낱말 요리', match: '짝꿍 찾기', mole: '요정 잡기', blank: '빈칸 채우기', shadow: '그림자 맞추기', train: '낱말 기차', stones: '징검다리' };
 // 모험 중 '집으로' 버튼: 한 번 더 확인(실수 방지), 확인하면 저장 후 지도로
 function homeBtn(s) {
   const b = roundBtn(s, 'btn_back', 24, 104, () => {
@@ -208,7 +210,7 @@ function doors(n, core, unlocked) {
   return new Promise((resolve) => {
     opts.forEach((g, i) => {
       const isNew = UNLOCK_ISLAND[g] > 1 && UNLOCK_ISLAND[g] === n && (S.islandSessions[n] || 0) < 2;
-      const d = el('div', 'door popin', { 'data-game': g, style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${DOOR_IMG[g] || g}.webp`, '', DOOR_FILTER[g] ? { style: `filter:${DOOR_FILTER[g]}` } : undefined), el('div', '', { text: GAME_NAME[g], style: { position: 'absolute', left: 0, right: 0, bottom: '26px', textAlign: 'center', fontSize: '34px', color: '#7a4a1a' } }), isNew ? el('div', 'new', { text: '새로!' }) : null]);
+      const d = el('div', 'door popin', { 'data-game': g, style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${g}.webp`), el('div', '', { text: GAME_NAME[g], style: { position: 'absolute', left: 0, right: 0, bottom: '26px', textAlign: 'center', fontSize: '34px', color: '#7a4a1a' } }), isNew ? el('div', 'new', { text: '새로!' }) : null]);
       tap(d, async () => { sfx('door'); burst(...Object.values(center(d)), { n: 10 }); await sleep(450); resolve(g); }); row.append(d);
     });
     s.append(row); const m = mascot('idle', 'corner-mascot bob'); s.append(m); say('line', 'door');

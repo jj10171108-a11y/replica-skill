@@ -1229,6 +1229,21 @@
    "path": "line/blank_intro",
    "text": "빠진 글자를 채워 줘!",
    "voice": "guide"
+  },
+  {
+   "path": "line/shadow_intro",
+   "text": "그림자가 누구일까? 글자를 읽고 맞춰 봐!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/train_intro",
+   "text": "글자 칸을 순서대로 기차에 태워 줘!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/stones_intro",
+   "text": "소리를 듣고 맞는 돌을 밟아서 강을 건너가자!",
+   "voice": "guide"
   }
  ],
  "sfx": [
