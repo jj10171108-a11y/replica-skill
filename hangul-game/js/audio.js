@@ -56,12 +56,12 @@ function speakFallback(text, { pitch = 1.3, rate = .85 } = {}) {
       const v = koVoice(); if (v) u.voice = v;
       let fin = false; const done = () => { if (fin) return; fin = true; setDuck(-1); res(); };
       u.onend = u.onerror = done; setTimeout(done, 3000);   // 끝 이벤트가 안 오는 기기에서도 멈추지 않게
-      setDuck(1); speechSynthesis.cancel(); speechSynthesis.speak(u);
+      setDuck(1); speechSynthesis.speak(u);
     });
   } catch { return Promise.resolve(); }
 }
 
-export function stopVoice() { try { voiceSrc?.stop(); } catch {} voiceSrc = null; }
+export function stopVoice() { try { voiceSrc?.stop(); } catch {} voiceSrc = null; try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} }
 
 // 음성 재생 → 끝나면 resolve. 배경음악은 음성 동안 낮춘다(덕킹)
 export async function say(kind, key, fallbackText) {

@@ -163,7 +163,7 @@ async function intro(n) {
     tap(next, () => { S.introduced[key] = true; St.save(); resolve(); }); s.append(next);
     if (isl.new.length) {
       s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: `${isl.name}의 새 글자 친구들` }));
-      say('line', 'new_letters');
+      const hi = say('line', 'new_letters');
       const per = Math.ceil(isl.new.length / 2), fs = [];
       isl.new.forEach((j, i) => {
         const L = C.letterMap[j]; const row = Math.floor(i / per), col = i % per;
@@ -171,7 +171,7 @@ async function intro(n) {
         tap(f, async () => { f.classList.remove('wobble'); void f.offsetWidth; f.classList.add('wobble'); const c = center(f); burst(c.x, c.y, { n: 8 }); await say('syl', L.sound, L.id); });
         s.append(f); fs.push(f);
       });
-      await sleep(1600);
+      await Promise.race([hi, sleep(6000)]); await sleep(300);
       for (const f of fs) { f.style.opacity = 1; f.classList.add('popin'); sfx('pop'); const L = C.letterMap[f.dataset.jamo]; await say('syl', L.sound, L.id); await sleep(250); }
     } else if (n === 4) {   // 받침 소개: ㄱ + ㅗ + ㅁ = 곰
       s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: '받침: 글자 아래의 친구' }));

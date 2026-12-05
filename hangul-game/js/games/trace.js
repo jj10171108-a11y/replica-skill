@@ -52,7 +52,7 @@ export async function run(ctx) {
     };
     cv.addEventListener('pointerup', () => { drawing = false; finish(); }); cv.addEventListener('pointercancel', () => { drawing = false; });
     cv.addEventListener('pointermove', () => { if (drawing) finish(); });
-    await say('line', 'tap_me').catch(() => {}); play();
+    play();
     await new Promise((res) => { const iv = setInterval(() => { if (done) { clearInterval(iv); res(); } }, 150); });
     layer.remove();
   }
