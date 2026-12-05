@@ -1219,6 +1219,7 @@
 "takes": 4
 }
 },
+"line/blank_intro": "77692d9183e7",
 "line/boss_intro": "4234feaddaac",
 "line/boss_win": "f35aa5f96050",
 "line/bye": "7b9ca16c0873",
@@ -1237,6 +1238,7 @@
 "line/match_intro": "fcde71bc29ab",
 "line/merge_hint": "1181831b5aec",
 "line/merge_intro": "61c6cd0258b5",
+"line/mole_intro": "7d7b5737296c",
 "line/new_card": "16b26fd51954",
 "line/new_letters": "18c0a8c07e44",
 "line/p1": "f656350d477c",

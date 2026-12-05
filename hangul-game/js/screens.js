@@ -11,11 +11,16 @@ import * as merge from './games/merge.js';
 import * as trace from './games/trace.js';
 import * as cook from './games/cook.js';
 import * as match from './games/match.js';
+import * as mole from './games/mole.js';
+import * as blank from './games/blank.js';
 import * as boss from './games/boss.js';
 import { openParent } from './parent.js';
 
-const GAMES = { balloon, merge, trace, cook, match };
-const UNLOCK_AT = { balloon: 0, merge: 0, trace: 0, cook: 2, match: 3 };   // 회차마다 한 게임씩 해금(docs/03)
+const GAMES = { balloon, merge, trace, cook, match, mole, blank };
+// 섬을 열 때마다 새로운 종류의 게임이 문에 추가된다
+const UNLOCK_ISLAND = { balloon: 1, merge: 1, trace: 1, cook: 2, match: 2, mole: 3, blank: 4 };
+const DOOR_IMG = { mole: 'balloon', blank: 'cook' }, DOOR_FILTER = { mole: 'hue-rotate(95deg) saturate(1.2)', blank: 'hue-rotate(200deg) saturate(1.2)' };
+const GAME_NAME = { balloon: '소리 풍선', merge: '글자 합체', trace: '별빛 쓰기', cook: '낱말 요리', match: '짝꿍 찾기', mole: '요정 잡기', blank: '빈칸 채우기' };
 // 모험 중 '집으로' 버튼: 한 번 더 확인(실수 방지), 확인하면 저장 후 지도로
 function homeBtn(s) {
   const b = roundBtn(s, 'btn_back', 24, 104, () => {
@@ -69,7 +74,9 @@ export async function home(first = false) {
   if (cur < 5) { const left = Math.max(0, St.SESSIONS_PER_ISLAND - (S.islandSessions[cur] || 0)); s.append(el('div', 'bubble', { style: { left: '52%', top: '640px', transform: 'translateX(-50%)', fontSize: '28px', whiteSpace: 'nowrap' }, text: left > 0 ? `${island(cur).name} 모험을 ${left}번 더 하면 ${island(cur + 1).name}이 열려요!` : `${island(cur + 1).name}이 열렸어요!` })); }
   const m = mascot('idle', 'corner-mascot bob'); m.style.width = '190px'; s.append(m); tap(m, () => { sfx('tap'); room(); });
   roundBtn(s, 'album', 1150, 600, () => album(), { small: false });
-  roundBtn(s, 'btn_gear', 1150, 24, () => openParent(), { small: true }); gemPill(s, 1120, 530);
+  roundBtn(s, 'btn_gear', 1150, 24, () => openParent(), { small: true }); { const g = St.get(); const afford = Object.entries(R.ITEMS).some(([id, v]) => !g.items[id] && (g.gems || 0) >= (R.PRICE[v.tier] || 6));
+    const b = el('div', 'abs' + (afford ? ' bob' : ''), { style: { left: '1010px', top: '520px', display: 'flex', alignItems: 'center', gap: '8px', background: afford ? '#ffe27a' : '#fffd', padding: '8px 20px 8px 12px', borderRadius: '34px', fontSize: '32px', color: '#5a3b1f', boxShadow: '0 5px 0 #0003', cursor: 'pointer', whiteSpace: 'nowrap', border: '4px solid #fff' } }, [img('ui/gem.webp', '', { style: 'width:46px;height:46px;object-fit:contain' }), el('span', '', { text: `${g.gems || 0}` }), el('span', '', { text: '꾸미기', style: { fontSize: '30px' } })]);
+    tap(b, () => { sfx('tap'); room(); }); s.append(b); }
   roundBtn(s, 'btn_back', 24, 600, () => title(), { small: true }).style.left = '230px';
   if (S.giftDay !== today()) {
     const g = roundBtn(s, 'gift', 1020, 610, () => dailyGift(g), { small: true }); g.classList.add('bob');
@@ -149,7 +156,7 @@ async function adventure(n) {
     await safe('intro', () => intro(n));
     const ctx = ctxFor(n);
     for (let core = 0; core < 3; core++) {
-      const unlocked = Object.keys(GAMES).filter((g) => S.sessions >= UNLOCK_AT[g]);
+      const unlocked = Object.keys(GAMES).filter((g) => UNLOCK_ISLAND[g] <= n);
       const g = await doors(n, core, unlocked);
       await safe('game:' + g, () => GAMES[g].run(ctx)); Se.sess.games.push(g); S.lastGames = [g, ...S.lastGames].slice(0, 2); St.save();
     }
@@ -203,8 +210,8 @@ function doors(n, core, unlocked) {
   const row = el('div', 'doors');
   return new Promise((resolve) => {
     opts.forEach((g, i) => {
-      const isNew = UNLOCK_AT[g] > 0 && S.sessions === UNLOCK_AT[g];
-      const d = el('div', 'door popin', { 'data-game': g, style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${g}.webp`), isNew ? el('div', 'new', { text: '새로!' }) : null]);
+      const isNew = UNLOCK_ISLAND[g] > 1 && UNLOCK_ISLAND[g] === n && (S.islandSessions[n] || 0) < 2;
+      const d = el('div', 'door popin', { 'data-game': g, style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${DOOR_IMG[g] || g}.webp`, '', DOOR_FILTER[g] ? { style: `filter:${DOOR_FILTER[g]}` } : undefined), el('div', '', { text: GAME_NAME[g], style: { position: 'absolute', left: 0, right: 0, bottom: '26px', textAlign: 'center', fontSize: '34px', color: '#7a4a1a' } }), isNew ? el('div', 'new', { text: '새로!' }) : null]);
       tap(d, async () => { sfx('door'); burst(...Object.values(center(d)), { n: 10 }); await sleep(450); resolve(g); }); row.append(d);
     });
     s.append(row); const m = mascot('idle', 'corner-mascot bob'); s.append(m); say('line', 'door');

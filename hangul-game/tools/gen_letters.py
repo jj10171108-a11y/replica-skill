@@ -14,8 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'assets', 'audio', 'name')
 VOICE = 'Lb7qkOn5hF8p7qfCDH8q'   # Annie
-CARRIER = {'ㅏ': '아이의 아', 'ㅓ': '어른의 어', 'ㅗ': '오리의 오', 'ㅜ': '우유의 우', 'ㅡ': '으뜸의 으',
-           'ㅣ': '이마의 이', 'ㅐ': '애교의 애', 'ㅔ': '에어컨의 에'}
+CARRIER = {'ㅏ': '아기!', 'ㅓ': '어른!', 'ㅗ': '오리!', 'ㅜ': '우유!', 'ㅡ': '으뜸!',
+           'ㅣ': '이마!', 'ㅐ': '애교!', 'ㅔ': '에어컨!'}
 
 
 def curl(args, t=120):
@@ -32,7 +32,7 @@ def tts(text, seed, dst):
 
 def stt(path):
     r = curl(['-X', 'POST', 'https://api.elevenlabs.io/v1/speech-to-text', '-F', 'model_id=scribe_v1', '-F', 'language_code=kor',
-              '--form-string', 'tag_audio_events=false', '-F', f'file=@{path}'])
+              '--form-string', 'tag_audio_events=false', '--form-string', 'timestamps_granularity=character', '-F', f'file=@{path}'])
     try:
         return json.loads(r.stdout)
     except Exception:
@@ -50,7 +50,7 @@ def finish(src, dst, start=None, end=None):
         cmd += ['-ss', f'{max(0, start - 0.03):.3f}', '-to', f'{end + 0.12:.3f}']
     cmd += ['-i', src, '-af', af, '-ar', '44100', '-ac', '1', '-b:a', '64k', dst]
     if start is not None:   # -ss/-to 를 입력 앞에 두면 빨라서 순서 조정
-        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ss', f'{max(0, start - 0.03):.3f}', '-to', f'{end + 0.12:.3f}',
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ss', f'{max(0, start - 0.02):.3f}', '-to', f'{end + 0.05:.3f}',
                '-af', af, '-ar', '44100', '-ac', '1', '-b:a', '64k', dst]
     return subprocess.run(cmd, capture_output=True).returncode == 0
 
@@ -78,13 +78,13 @@ def one(job):
             if not ws:
                 continue
             if is_v:
-                if len(ws) < 2: continue
-                s_, e_ = ws[-1]['start'], ws[-1]['end']
-                if e_ - s_ < 0.1: continue
-                last = strip(ws[-1]['text'])
-                ok = last in [NAME_OF[c] for c in SIMILAR[jamo]]
-                score = (2 if last == NAME_OF[jamo] else 1 if ok else 0) + difflib.SequenceMatcher(None, ''.join(strip(w['text']) for w in ws), text.replace(' ', '')).ratio()
-                cands.append((score, raw, s_, e_, last))
+                chs = ws[0].get('characters') or []
+                if not chs: continue
+                c0 = chs[0]; s_, e_ = c0['start'], c0['end']
+                if strip(c0['text']) != NAME_OF[jamo] or not (0.08 <= e_ - s_ <= 0.4): continue
+                # 앞소리가 한숨처럼 길게 늘어지지 않고 짧고 또렷한 것을 우선
+                score = 2 - abs((e_ - s_) - 0.2) + difflib.SequenceMatcher(None, strip(j.get('text', '')), strip(text)).ratio()
+                cands.append((score, raw, s_, e_, strip(c0['text'])))
             else:
                 heard = ''.join(strip(w['text']) for w in ws)
                 score = (2 if heard == name else 0) + difflib.SequenceMatcher(None, heard, name).ratio()

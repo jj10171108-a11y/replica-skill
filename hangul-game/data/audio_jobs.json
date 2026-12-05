@@ -1219,6 +1219,16 @@
    "path": "line/parent",
    "text": "어른이 도와주세요.",
    "voice": "guide"
+  },
+  {
+   "path": "line/mole_intro",
+   "text": "구멍에서 나오는 요정을 잡아 봐! 소리를 잘 들어야 해!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/blank_intro",
+   "text": "빠진 글자를 채워 줘!",
+   "voice": "guide"
   }
  ],
  "sfx": [
