@@ -15,7 +15,7 @@ export async function run(ctx) {
   for (let r = 0; r < ROUNDS; r++) {
     const q = genTrace(ctx.island, Se.sess.used); Se.sess.used.add(q.text);
     const layer = el('div', 'abs', { style: { inset: 0 } }); root.append(layer);
-    const play = () => (q.sound ? say('syl', q.sound.sound, q.text) : say('syl', q.text, q.text));
+    const play = () => (q.sound ? say('name', q.sound.id, q.sound.name) : say('syl', q.text, q.text));
     roundBtn(layer, 'btn_sound', 1150, 22, play, { small: true });
     const board = el('div', 'abs', { style: { left: (1280 - CW) / 2 + 'px', top: '120px', width: CW + 'px', height: CH + 'px', background: '#fffdf5cc', borderRadius: '46px', border: '8px solid #fff', boxShadow: '0 12px 0 #0003' } });
     const cv = el('canvas', '', { width: CW * 2, height: CH * 2, style: { width: '100%', height: '100%', borderRadius: '40px', touchAction: 'none' } });

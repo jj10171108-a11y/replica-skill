@@ -15,7 +15,7 @@ ROOT = os.path.join(HERE, '..')
 OUT = os.path.join(ROOT, 'assets', 'audio', 'name')
 VOICE = 'Lb7qkOn5hF8p7qfCDH8q'   # Annie
 CARRIER = {'ㅏ': '아이의 아', 'ㅓ': '어른의 어', 'ㅗ': '오리의 오', 'ㅜ': '우유의 우', 'ㅡ': '으뜸의 으',
-           'ㅣ': '이마의 이', 'ㅐ': '애벌레의 애', 'ㅔ': '에어컨의 에'}
+           'ㅣ': '이마의 이', 'ㅐ': '애교의 애', 'ㅔ': '에어컨의 에'}
 
 
 def curl(args, t=120):
@@ -55,34 +55,49 @@ def finish(src, dst, start=None, end=None):
     return subprocess.run(cmd, capture_output=True).returncode == 0
 
 
+SIMILAR = {'ㅏ': 'ㅏ', 'ㅓ': 'ㅓㅗ', 'ㅗ': 'ㅗㅜ', 'ㅜ': 'ㅜㅗ', 'ㅡ': 'ㅡㅜ', 'ㅣ': 'ㅣ', 'ㅐ': 'ㅐㅔ', 'ㅔ': 'ㅔㅐ'}
+NAME_OF = {'ㅏ': '아', 'ㅓ': '어', 'ㅗ': '오', 'ㅜ': '우', 'ㅡ': '으', 'ㅣ': '이', 'ㅐ': '애', 'ㅔ': '에'}
+import difflib
+
+
+def strip(t):
+    return t.replace(' ', '').strip('.,!?"\'“”')
+
+
 def one(job):
     jamo, name, takes = job
     is_v = jamo in CARRIER
     text = CARRIER[jamo] if is_v else name
-    best = None
+    cands = []
     with tempfile.TemporaryDirectory() as td:
         for t in range(takes):
             raw = f'{td}/r{t}.mp3'
             if not tts(text, 100 + t * 17, raw):
                 continue
             j = stt(raw); ws = words_of(j)
-            heard = ''.join(w['text'] for w in ws).replace(' ', '').strip('.,!?')
+            if not ws:
+                continue
             if is_v:
-                if len(ws) >= 2 and ws[-1]['text'].strip('.,!?') == name and heard == text.replace(' ', ''):
-                    s, e = ws[-1]['start'], ws[-1]['end']
-                    if e - s >= 0.12:
-                        best = (raw, s, e, heard); break
-            elif heard == name:
-                best = (raw, None, None, heard); break
-        if not best:
-            return jamo, False, 'no clean take'
+                if len(ws) < 2: continue
+                s_, e_ = ws[-1]['start'], ws[-1]['end']
+                if e_ - s_ < 0.1: continue
+                last = strip(ws[-1]['text'])
+                ok = last in [NAME_OF[c] for c in SIMILAR[jamo]]
+                score = (2 if last == NAME_OF[jamo] else 1 if ok else 0) + difflib.SequenceMatcher(None, ''.join(strip(w['text']) for w in ws), text.replace(' ', '')).ratio()
+                cands.append((score, raw, s_, e_, last))
+            else:
+                heard = ''.join(strip(w['text']) for w in ws)
+                score = (2 if heard == name else 0) + difflib.SequenceMatcher(None, heard, name).ratio()
+                cands.append((score, raw, None, None, heard))
+        if not cands:
+            return jamo, False, 'no usable take'
+        cands.sort(key=lambda c: -c[0]); sc, raw, s_, e_, heard = cands[0]
         os.makedirs(OUT, exist_ok=True)
-        dst = os.path.join(OUT, f'{ord(jamo):x}.mp3')
-        tmp = f'{td}/final.mp3'
-        if not finish(best[0], tmp, best[1], best[2]):
+        dst = os.path.join(OUT, f'{ord(jamo):x}.mp3'); tmp = f'{td}/final.mp3'
+        if not finish(raw, tmp, s_, e_):
             return jamo, False, 'ffmpeg'
         shutil.copy(tmp, dst)
-        return jamo, True, (f'{best[1]:.2f}-{best[2]:.2f}' if best[1] is not None else 'whole')
+        return jamo, True, f'heard={heard} score={sc:.2f}' + (f' cut={s_:.2f}-{e_:.2f}' if s_ is not None else '')
 
 
 if __name__ == '__main__':

@@ -175,15 +175,15 @@ async function intro(n) {
       isl.new.forEach((j, i) => {
         const L = C.letterMap[j]; const row = Math.floor(i / per), col = i % per;
         const f = fairy(j, L.kind, { x: 640 - per * 100 + col * 200 + (L.kind === 'vow' ? 30 : 0), y: 170 + row * 240 }); f.style.opacity = 0; f.style.cursor = 'pointer'; f.style.pointerEvents = 'auto';
-        tap(f, async () => { f.classList.remove('wobble'); void f.offsetWidth; f.classList.add('wobble'); const c = center(f); burst(c.x, c.y, { n: 8 }); await say('syl', L.sound, L.id); });
+        tap(f, async () => { f.classList.remove('wobble'); void f.offsetWidth; f.classList.add('wobble'); const c = center(f); burst(c.x, c.y, { n: 8 }); await say('name', L.id, L.name); });
         s.append(f); fs.push(f);
       });
       await Promise.race([hi, sleep(6000)]); await sleep(300);
-      for (const f of fs) { f.style.opacity = 1; f.classList.add('popin'); sfx('pop'); const L = C.letterMap[f.dataset.jamo]; await say('syl', L.sound, L.id); await sleep(250); }
+      for (const f of fs) { f.style.opacity = 1; f.classList.add('popin'); sfx('pop'); const L = C.letterMap[f.dataset.jamo]; await say('name', L.id, L.name); await sleep(250); }
     } else if (n === 4) {   // 받침 소개: ㄱ + ㅗ + ㅁ = 곰
       s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: '받침: 글자 아래의 친구' }));
       const parts = [['ㄱ', 'cons', 300, 140], ['ㅗ', 'vow', 460, 140], ['ㅁ', 'cons', 400, 340]];
-      for (const [j, k, x, y] of parts) { const f = fairy(j, k, { x, y }); f.classList.add('popin'); s.append(f); sfx('pop'); await say('syl', C.letterMap[j].sound, j); await sleep(200); }
+      for (const [j, k, x, y] of parts) { const f = fairy(j, k, { x, y }); f.classList.add('popin'); s.append(f); sfx('pop'); await say('name', j, C.letterMap[j].name); await sleep(200); }
       await sleep(500); sfx('merge'); const w = img('words/gom.webp', 'abs popin', { style: { left: '720px', top: '180px', width: '260px' } }); s.append(w, el('div', 'bubble popin', { style: { left: '760px', top: '460px', fontSize: '90px' }, text: '곰' })); await say('word', 'gom', '곰');
     } else {
       s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: '글자를 보고 읽어 봐요' }));

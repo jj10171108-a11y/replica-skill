@@ -49,7 +49,7 @@ export function genQuestion(n, used = new Set(), forceType) {
     const t = weighted(pool, (l) => l.id, used);
     const same = pool.filter((l) => l.kind === t.kind && l.id !== t.id && !confusable(l.id, t.id));
     const opts = shuffle([t, ...shuffle(same).slice(0, count - 1)]);
-    return { type, key: t.id, target: t.id, audio: ['syl', t.sound, t.name], options: opts.map((l) => ({ id: l.id, label: l.id, kind: l.kind })), stat: [['L', t.id]] };
+    return { type, key: t.id, target: t.id, audio: ['name', t.id, t.name], options: opts.map((l) => ({ id: l.id, label: l.id, kind: l.kind })), stat: [['L', t.id]] };
   }
   if (type === 'sound_syl') {
     const pool = sylPool(n); const t = weighted(pool, (s) => sylParts(s)[0], used);
