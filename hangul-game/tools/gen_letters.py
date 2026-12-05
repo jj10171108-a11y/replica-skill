@@ -58,6 +58,37 @@ def finish(src, dst, start=None, end=None):
 SIMILAR = {'ㅏ': 'ㅏ', 'ㅓ': 'ㅓㅗ', 'ㅗ': 'ㅗㅜ', 'ㅜ': 'ㅜㅗ', 'ㅡ': 'ㅡㅜ', 'ㅣ': 'ㅣ', 'ㅐ': 'ㅐㅔ', 'ㅔ': 'ㅔㅐ'}
 NAME_OF = {'ㅏ': '아', 'ㅓ': '어', 'ㅗ': '오', 'ㅜ': '우', 'ㅡ': '으', 'ㅣ': '이', 'ㅐ': '애', 'ㅔ': '에'}
 import difflib
+import numpy as np
+
+
+def acoustic(path):
+    """잘라낸 소리의 길이·맑기·음높이 변화. 한숨은 길고 숨소리가 섞이고(맑기 낮음) 음이 내려간다."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout
+    a = np.frombuffer(raw, dtype=np.int16).astype(float) / 32768
+    n = 400; fr = [a[i:i + n] for i in range(0, len(a) - n, 160)]
+    if not fr: return None
+    e = np.array([np.sqrt((x ** 2).mean()) for x in fr]); e /= e.max() or 1
+    act = [i for i, x in enumerate(e) if x > .25]
+    if not act: return None
+    s0, t0 = act[0], act[-1]; per = []; pit = []
+    for i in range(s0, t0 + 1):
+        x = fr[i] - fr[i].mean(); ac = np.correlate(x, x, 'full')[len(x) - 1:]
+        if ac[0] <= 0: continue
+        k = 40 + int(np.argmax(ac[40:228])); per.append(ac[k] / ac[0])
+        if ac[k] / ac[0] > .5: pit.append(16000 / k)
+    dur = (t0 - s0 + 1) * .01; slope = 0
+    if len(pit) >= 4:
+        third = max(1, len(pit) // 3); slope = (np.mean(pit[-third:]) - np.mean(pit[:third])) / np.mean(pit[:third]) * 100
+    return dur, float(np.mean(per)) if per else 0, slope
+
+
+def acoustic_score(m):
+    if not m: return -9
+    dur, per, slope = m
+    sc = per * 2                                   # 맑게 울리는 소리
+    sc -= abs(dur - 0.22) * 4                      # 너무 짧거나 늘어지지 않게
+    sc -= max(0, -slope) / 15 + max(0, slope - 20) / 40   # 내려가는(한숨) 억양과 너무 치솟는 억양은 감점
+    return sc
 
 
 def strip(t):
@@ -83,7 +114,9 @@ def one(job):
                 c0 = chs[0]; s_, e_ = c0['start'], c0['end']
                 if strip(c0['text']) != NAME_OF[jamo] or not (0.08 <= e_ - s_ <= 0.4): continue
                 # 앞소리가 한숨처럼 길게 늘어지지 않고 짧고 또렷한 것을 우선
-                score = 2 - abs((e_ - s_) - 0.2) + difflib.SequenceMatcher(None, strip(j.get('text', '')), strip(text)).ratio()
+                tmpc = f'{td}/c{t}.mp3'
+                finish(raw, tmpc, s_, e_)
+                score = 2 + acoustic_score(acoustic(tmpc)) + difflib.SequenceMatcher(None, strip(j.get('text', '')), strip(text)).ratio()
                 cands.append((score, raw, s_, e_, strip(c0['text'])))
             else:
                 heard = ''.join(strip(w['text']) for w in ws)
