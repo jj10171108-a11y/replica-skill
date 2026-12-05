@@ -43,12 +43,20 @@ const url = {
 };
 export const urls = url;
 
-function speakFallback(text) {   // 녹음이 없을 때만 브라우저 TTS
+// 기기(브라우저) 한국어 음성: 글자 소리용. 합성 녹음의 단음절은 억양이 어색해서 선택지로 둔다.
+function koVoice() {
+  try { const v = speechSynthesis.getVoices(); return v.find((x) => /^ko[-_]KR/i.test(x.lang)) || v.find((x) => /^ko/i.test(x.lang)) || null; } catch { return null; }
+}
+const deviceOk = () => 'speechSynthesis' in window && !!koVoice();
+function speakFallback(text, { pitch = 1.3, rate = .85 } = {}) {
   try {
     if (!text || !('speechSynthesis' in window)) return Promise.resolve();
     return new Promise((res) => {
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.rate = .85; u.pitch = 1.3;
-      u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.rate = rate; u.pitch = pitch;
+      const v = koVoice(); if (v) u.voice = v;
+      let fin = false; const done = () => { if (fin) return; fin = true; setDuck(-1); res(); };
+      u.onend = u.onerror = done; setTimeout(done, 3000);   // 끝 이벤트가 안 오는 기기에서도 멈추지 않게
+      setDuck(1); speechSynthesis.cancel(); speechSynthesis.speak(u);
     });
   } catch { return Promise.resolve(); }
 }
@@ -58,6 +66,8 @@ export function stopVoice() { try { voiceSrc?.stop(); } catch {} voiceSrc = null
 // 음성 재생 → 끝나면 resolve. 배경음악은 음성 동안 낮춘다(덕킹)
 export async function say(kind, key, fallbackText) {
   if (!ctx || window.__fast) return;
+  // 글자·음절 소리: 설정이 '기기 음성'이고 기기에 한국어 음성이 있으면 그걸로 읽는다
+  if (kind === 'syl' && get().settings.sylVoice === 'device' && deviceOk()) { stopVoice(); return speakFallback(fallbackText || key, { pitch: 1.1, rate: .8 }); }
   const u = url[kind](key);
   const buf = await load(u);
   if (!buf) return speakFallback(fallbackText);
