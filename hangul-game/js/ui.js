@@ -16,28 +16,34 @@ export function setScreen(cls = '') {
 }
 
 export const MASCOT_IMG = ['evo1_egg', 'byeolkong', 'evo3_kid', 'evo4_captain'];
-export function mascot(pose = 'idle', cls = '', noEquip = false) {
-  const st = St.get().stage;
-  const name = pose === 'idle' ? MASCOT_IMG[st] : st === 0 ? 'evo1_egg' : { cheer: 'pose_cheer', think: 'pose_think', sleep: 'pose_sleep' }[pose] || MASCOT_IMG[st];
-  const node = img(`chars/${name}.webp`, cls);
-  if (!noEquip) { const go = () => requestAnimationFrame(() => attachEquip(node)); if (node.complete && node.naturalWidth) go(); else node.addEventListener('load', go, { once: true }); }
-  return node;
+// 꾸미기 아이템을 입은 별콩이는 "착용샷" 그림(chars/worn/<단계>_<아이템>.webp)으로 그린다.
+// 착용샷은 원래 별콩이 그림보다 위·양옆 여백이 더 있어서(모자·풍선이 삐져나옴) 그만큼 키우고 위치를 되돌려 같은 자리에 선 것처럼 보이게 한다.
+// 값은 tools/build_worn.py 가 만든 worn.json (원본 가로·세로, 양옆 여백, 위 여백 — 모두 원본 그림 기준 px)
+const WORN = {1: {baseW: 759, baseH: 1024, pad: 105, padT: 123}, 2: {baseW: 641, baseH: 1024, pad: 238, padT: 112}, 3: {baseW: 996, baseH: 1024, pad: 27, padT: 180}};
+export function wornSrc(id, stage = St.get().stage) { return id && WORN[stage] && R.ITEMS[id] ? `chars/worn/${stage}_${id}.webp` : null; }
+function fitWorn(node, stage) {
+  const m = WORN[stage]; const w = node.offsetWidth; if (!m || !w) return;
+  const u = w / m.baseW;                       // 원본 그림 1px 이 화면에서 차지하는 크기
+  const cs = getComputedStyle(node);
+  node.style.width = w * (m.baseW + 2 * m.pad) / m.baseW + 'px';
+  node.style.marginLeft = (parseFloat(cs.marginLeft) || 0) - m.pad * u + 'px';
+  node.style.marginTop = (parseFloat(cs.marginTop) || 0) - m.padT * u + 'px';
 }
-// 별콩이 방에서 입힌 꾸미기 아이템을 어디서든 별콩이에게 보여 준다
-export const ANCHOR = { head: { l: 50, t: 4, w: 56 }, eyes: { l: 50, t: 36, w: 58 }, neck: { l: 50, t: 80, w: 40 }, hand: { l: 88, t: 6, w: 38 } };
-export const ITEM_ANCHOR = { astro: { l: 50, t: 4, w: 86 } };   // 우주 헬멧은 머리 전체를 감싼다
-export function anchorOf(id, slot) { return ITEM_ANCHOR[id] || ANCHOR[slot]; }
-function attachEquip(node) {
-  const S = St.get(); const id = S.equipped; const par = node.parentElement;
-  if (!id || !par || S.stage === 0 || !R.ITEMS[id]) return;
-  const a = anchorOf(id, R.ITEMS[id].slot); const w = node.offsetWidth, h = node.offsetHeight;
-  if (!w) return;
-  const o = img(`items/${id}.webp`, node.className.includes('bob') ? 'abs bob' : 'abs', { style: { left: node.offsetLeft + w * a.l / 100 - w * a.w / 200 + 'px', top: node.offsetTop + h * a.t / 100 + 'px', width: w * a.w / 100 + 'px', pointerEvents: 'none', zIndex: (+getComputedStyle(node).zIndex || 0) + 1 } });
-  o.style.animationDelay = getComputedStyle(node).animationDelay;
-  node.after(o);
+export function mascot(pose = 'idle', cls = '', noEquip = false) {
+  const S = St.get(); const st = S.stage;
+  const worn = !noEquip && pose === 'idle' && st > 0 ? wornSrc(S.equipped, st) : null;
+  const name = pose === 'idle' ? MASCOT_IMG[st] : st === 0 ? 'evo1_egg' : { cheer: 'pose_cheer', think: 'pose_think', sleep: 'pose_sleep' }[pose] || MASCOT_IMG[st];
+  const node = img(worn || `chars/${name}.webp`, cls);
+  if (worn) {
+    node.dataset.worn = '1';
+    const go = () => requestAnimationFrame(() => fitWorn(node, st));
+    if (node.complete && node.naturalWidth) go(); else node.addEventListener('load', go, { once: true });
+  }
+  return node;
 }
 // 별콩이 표정 잠깐 바꾸기 (알 단계는 흔들기만)
 export async function react(node, pose, ms = 1100) {
+  if (node.dataset.worn) { node.classList.add('popin'); await sleep(ms); node.classList.remove('popin'); return; }   // 착용샷은 표정 그림이 따로 없어 통통 튀기만
   if (St.get().stage === 0) { node.classList.remove('wobble'); void node.offsetWidth; node.classList.add('wobble'); return; }
   const base = node.src; node.src = `assets/chars/pose_${pose}.webp`; node.classList.add('popin');
   await sleep(ms); node.src = base; node.classList.remove('popin');

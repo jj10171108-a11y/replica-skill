@@ -3,7 +3,7 @@ import { el, img, tap, sleep, rand, pick, shuffle, center, burst, today } from '
 import * as St from './state.js';
 import { C, island } from './data.js';
 import { say, sfx, unlock, stopVoice } from './audio.js';
-import { setScreen, anchorOf, hud, mascot, roundBtn, fairy, toast, overlay, react, award, MASCOT_IMG } from './ui.js';
+import { setScreen, hud, mascot, roundBtn, fairy, toast, overlay, react, award, MASCOT_IMG } from './ui.js';
 import * as Se from './session.js';
 import * as R from './rewards.js';
 import * as balloon from './games/balloon.js';
@@ -121,14 +121,12 @@ const gemPill = (parent, x, y) => parent.append(el('div', 'abs', { style: { left
 export function room() {
   const S = St.get(); const s = bgScreen('island1', 'room');
   roundBtn(s, 'btn_back', 24, 20, () => home(), { small: true });
-  const box = el('div', 'abs bob', { style: { left: '490px', top: '60px', width: '300px' } });
-  const m = mascot('idle', '', true); m.style.width = '100%'; box.append(m);
-  let layer = null;
-  const wear = (id) => {
-    layer?.remove(); layer = null; S.equipped = id || null; St.save(); if (!id) return;
-    const a = anchorOf(id, R.ITEMS[id].slot); layer = img(`items/${id}.webp`, 'abs', { style: { left: a.l + '%', top: a.t + '%', width: a.w + '%', transform: 'translateX(-50%)' } }); box.append(layer);
-  };
-  s.append(box); if (S.equipped) wear(S.equipped);
+  const box = el('div', 'abs bob', { style: { left: '545px', top: '104px', width: '190px' } });
+  let m = null;
+  const draw = () => { m?.remove(); m = mascot('idle'); m.style.width = '190px'; box.append(m); };   // 입은 아이템에 맞는 착용샷으로 바꿔 그린다
+  const wear = (id) => { S.equipped = id || null; St.save(); draw(); };
+  draw();
+  s.append(box);
   const tray = el('div', 'abs panel', { style: { left: '60px', right: '60px', bottom: '24px', display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' } });
   for (const [id, v] of Object.entries(R.ITEMS)) {
     const has = S.items[id]; const price = R.PRICE[v.tier] || 6; const can = (S.gems || 0) >= price;
@@ -139,7 +137,7 @@ export function room() {
     tray.append(c);
   }
   s.append(tray); gemPill(s, 1090, 24);
-  s.append(el('div', 'bubble', { style: { left: '50%', top: '16px', transform: 'translateX(-50%)' }, text: '별콩이 방' }));
+  s.append(el('div', 'bubble', { style: { left: '140px', top: '22px' }, text: '별콩이 방' }));
 }
 
 // ── 모험 ──────────────────────────────────────────────
@@ -262,7 +260,7 @@ async function results(n) {
   St.save();
   const s = bgScreen('island' + n, 'results'); s.append(el('div', 'abs', { style: { inset: 0, background: '#0004' } }));
   const h = hud(s); h.shown = S.stars - Se.sess.stars; h.refresh(false);
-  const m = mascot('idle', 'abs bob'); m.src = `assets/chars/${before === 0 ? 'evo1_egg' : 'pose_cheer'}.webp`; Object.assign(m.style, { left: '470px', top: '140px', width: '340px' }); s.append(m);
+  const m = mascot('idle', 'abs bob', true); m.src = `assets/chars/${before === 0 ? 'evo1_egg' : 'pose_cheer'}.webp`; Object.assign(m.style, { left: '470px', top: '140px', width: '340px' }); s.append(m);
   const panel = el('div', 'bubble popin', { style: { left: '50%', top: '30px', transform: 'translateX(-50%)', fontSize: '60px', display: 'flex', alignItems: 'center', gap: '14px' } }, [img('ui/star.webp', '', { style: 'width:70px' }), el('span', '', { text: `+${Se.sess.stars}` })]);
   s.append(panel); sfx('star'); await sleep(900); h.refresh(true);
   s.append(el('div', 'bubble popin', { style: { left: '50%', top: '520px', transform: 'translateX(-50%)', fontSize: '40px' }, text: `맞힌 것 ${Se.sess.right}개  ·  최고 연속 ${Se.sess.bestCombo}` }));
