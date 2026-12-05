@@ -1,0 +1,115 @@
+// 오디오: 사전 녹음 음성(WebAudio 버퍼) + 효과음 + 코드 합성 배경음악(오프라인, 저작권 문제 없음)
+import { get } from './state.js';
+
+let ctx, master, voiceGain, sfxGain, bgmGain;
+const buffers = new Map();       // url -> AudioBuffer | null(실패)
+const inflight = new Map();
+let voiceSrc = null;
+let duck = 0;
+
+export function unlock() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  ctx = new AC();
+  master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+  voiceGain = ctx.createGain(); voiceGain.gain.value = 1.0; voiceGain.connect(master);
+  sfxGain = ctx.createGain(); sfxGain.gain.value = .7; sfxGain.connect(master);
+  bgmGain = ctx.createGain(); bgmGain.gain.value = .5; bgmGain.connect(master);
+  startBgm();
+}
+
+async function load(url) {
+  if (buffers.has(url)) return buffers.get(url);
+  if (inflight.has(url)) return inflight.get(url);
+  const p = (async () => {
+    try {
+      const r = await fetch(url); if (!r.ok) throw 0;
+      const ab = await r.arrayBuffer();
+      const buf = await ctx.decodeAudioData(ab);
+      buffers.set(url, buf); return buf;
+    } catch { buffers.set(url, null); return null; }
+    finally { inflight.delete(url); }
+  })();
+  inflight.set(url, p); return p;
+}
+export const preload = (urls) => { if (ctx) urls.forEach((u) => load(u)); };
+
+const url = {
+  syl: (s) => `assets/audio/syl/${s.codePointAt(0).toString(16)}.mp3`,
+  name: (j) => `assets/audio/name/${j.codePointAt(0).toString(16)}.mp3`,
+  word: (img) => `assets/audio/word/${img}.mp3`,
+  line: (k) => `assets/audio/line/${k}.mp3`,
+  sfx: (k) => `assets/audio/sfx/${k}.mp3`,
+};
+export const urls = url;
+
+function speakFallback(text) {   // 녹음이 없을 때만 브라우저 TTS
+  try {
+    if (!text || !('speechSynthesis' in window)) return Promise.resolve();
+    return new Promise((res) => {
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.rate = .85; u.pitch = 1.3;
+      u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
+    });
+  } catch { return Promise.resolve(); }
+}
+
+export function stopVoice() { try { voiceSrc?.stop(); } catch {} voiceSrc = null; }
+
+// 음성 재생 → 끝나면 resolve. 배경음악은 음성 동안 낮춘다(덕킹)
+export async function say(kind, key, fallbackText) {
+  if (!ctx) return;
+  const u = url[kind](key);
+  const buf = await load(u);
+  if (!buf) return speakFallback(fallbackText);
+  stopVoice();
+  const src = ctx.createBufferSource(); src.buffer = buf; src.connect(voiceGain); voiceSrc = src;
+  setDuck(1);
+  return new Promise((res) => { src.onended = () => { if (voiceSrc === src) { voiceSrc = null; setDuck(-1); } res(); }; src.start(); });
+}
+function setDuck(d) {
+  duck = Math.max(0, duck + d); if (!bgmGain) return;
+  const t = ctx.currentTime; bgmGain.gain.cancelScheduledValues(t); bgmGain.gain.linearRampToValueAtTime(duck > 0 ? .16 : .5, t + .15);
+}
+
+export async function sfx(name, vol = 1) {
+  if (!ctx || !get().settings.sfx) return;
+  const buf = await load(url.sfx(name)); if (!buf) return;
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  const g = ctx.createGain(); g.gain.value = vol; src.connect(g).connect(sfxGain); src.start();
+}
+
+// 칭찬/재시도 대사: 같은 말 반복하지 않도록 최근 사용 제외
+const recent = [];
+export function sayRandom(list, pre) {
+  const c = list.filter((k) => !recent.includes(k)); const k = c[Math.floor(Math.random() * c.length)] || list[0];
+  recent.push(k); if (recent.length > 3) recent.shift();
+  return say('line', k);
+}
+
+// ── 코드 합성 배경음악: 오르골 풍 5음계, 느린 아르페지오 ───────────────
+let bgmTimer = null, step = 0;
+const PENTA = [0, 2, 4, 7, 9];                // 도 레 미 솔 라
+const CHORDS = [[0, 4, 7], [9, 0, 4], [5, 9, 0], [7, 11, 2]];   // C Am F G (반음 기준 근음)
+function note(freq, t, dur, vol, type = 'sine') {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(bgmGain); o.start(t); o.stop(t + dur + .05);
+}
+const hz = (semi) => 261.63 * Math.pow(2, semi / 12);
+function startBgm() {
+  if (bgmTimer) return;
+  const beat = 60 / 84;
+  let next = ctx.currentTime + .2;
+  bgmTimer = setInterval(() => {
+    if (!get().settings.bgm) { next = ctx.currentTime + .2; return; }
+    while (next < ctx.currentTime + .6) {
+      const bar = Math.floor(step / 8) % CHORDS.length, ch = CHORDS[bar], i = step % 8;
+      const arp = [0, 1, 2, 1, 2, 1, 2, 1][i];
+      note(hz(ch[arp] + 12), next, 1.1, .05, 'triangle');
+      if (i === 0) { note(hz(ch[0] - 12), next, 2.2, .06, 'sine'); }
+      if (i % 4 === 2 && Math.random() < .6) note(hz(PENTA[Math.floor(Math.random() * 5)] + 24), next + beat * .25, .9, .025, 'sine');
+      step++; next += beat / 2;
+    }
+  }, 120);
+}

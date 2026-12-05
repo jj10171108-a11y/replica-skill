@@ -1,0 +1,1301 @@
+{
+ "voice": [
+  {
+   "path": "name/3131",
+   "text": "기역",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3134",
+   "text": "니은",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3137",
+   "text": "디귿",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3139",
+   "text": "리을",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3141",
+   "text": "미음",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3142",
+   "text": "비읍",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3145",
+   "text": "시옷",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3147",
+   "text": "이응",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3148",
+   "text": "지읒",
+   "voice": "clear"
+  },
+  {
+   "path": "name/314a",
+   "text": "치읓",
+   "voice": "clear"
+  },
+  {
+   "path": "name/314b",
+   "text": "키읔",
+   "voice": "clear"
+  },
+  {
+   "path": "name/314c",
+   "text": "티읕",
+   "voice": "clear"
+  },
+  {
+   "path": "name/314d",
+   "text": "피읖",
+   "voice": "clear"
+  },
+  {
+   "path": "name/314e",
+   "text": "히읗",
+   "voice": "clear"
+  },
+  {
+   "path": "name/314f",
+   "text": "아, 아, 아",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3153",
+   "text": "어, 어, 어",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3157",
+   "text": "오, 오, 오",
+   "voice": "clear"
+  },
+  {
+   "path": "name/315c",
+   "text": "우, 우, 우",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3161",
+   "text": "으, 으, 으",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3163",
+   "text": "이, 이, 이",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3150",
+   "text": "애, 애, 애",
+   "voice": "clear"
+  },
+  {
+   "path": "name/3154",
+   "text": "에, 에, 에",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ac00",
+   "text": "가, 가, 가",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ac10",
+   "text": "감, 감, 감",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ac1c",
+   "text": "개, 개, 개",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ac70",
+   "text": "거, 거, 거",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ac8c",
+   "text": "게, 게, 게",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ace0",
+   "text": "고, 고, 고",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/acf0",
+   "text": "곰, 곰, 곰",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/acf5",
+   "text": "공, 공, 공",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/acfc",
+   "text": "과, 과, 과",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ad6c",
+   "text": "구, 구, 구",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/adf8",
+   "text": "그, 그, 그",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ae30",
+   "text": "기, 기, 기",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b07c",
+   "text": "끼, 끼, 끼",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b098",
+   "text": "나, 나, 나",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b0b4",
+   "text": "내, 내, 내",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b108",
+   "text": "너, 너, 너",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b124",
+   "text": "네, 네, 네",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b178",
+   "text": "노, 노, 노",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b204",
+   "text": "누, 누, 누",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b208",
+   "text": "눈, 눈, 눈",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b290",
+   "text": "느, 느, 느",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b2c8",
+   "text": "니, 니, 니",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b2e4",
+   "text": "다, 다, 다",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b2ec",
+   "text": "달, 달, 달",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b300",
+   "text": "대, 대, 대",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b354",
+   "text": "더, 더, 더",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b370",
+   "text": "데, 데, 데",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b3c4",
+   "text": "도, 도, 도",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b450",
+   "text": "두, 두, 두",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b4dc",
+   "text": "드, 드, 드",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b514",
+   "text": "디, 디, 디",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b538",
+   "text": "딸, 딸, 딸",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b77c",
+   "text": "라, 라, 라",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b798",
+   "text": "래, 래, 래",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b7ec",
+   "text": "러, 러, 러",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b808",
+   "text": "레, 레, 레",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b85c",
+   "text": "로, 로, 로",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b8e8",
+   "text": "루, 루, 루",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b974",
+   "text": "르, 르, 르",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b9ac",
+   "text": "리, 리, 리",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b9c8",
+   "text": "마, 마, 마",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/b9e4",
+   "text": "매, 매, 매",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ba38",
+   "text": "머, 머, 머",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ba54",
+   "text": "메, 메, 메",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/baa8",
+   "text": "모, 모, 모",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/baac",
+   "text": "몬, 몬, 몬",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bb34",
+   "text": "무, 무, 무",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bb38",
+   "text": "문, 문, 문",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bb3c",
+   "text": "물, 물, 물",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bbc0",
+   "text": "므, 므, 므",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bbf8",
+   "text": "미, 미, 미",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bc14",
+   "text": "바, 바, 바",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bc15",
+   "text": "박, 박, 박",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bc1c",
+   "text": "발, 발, 발",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bc24",
+   "text": "밤, 밤, 밤",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bc30",
+   "text": "배, 배, 배",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bc84",
+   "text": "버, 버, 버",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bca0",
+   "text": "베, 베, 베",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bcc4",
+   "text": "별, 별, 별",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bcf4",
+   "text": "보, 보, 보",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bd80",
+   "text": "부, 부, 부",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bd81",
+   "text": "북, 북, 북",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/bd88",
+   "text": "불, 불, 불",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/be0c",
+   "text": "브, 브, 브",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/be44",
+   "text": "비, 비, 비",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c0ac",
+   "text": "사, 사, 사",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c0b0",
+   "text": "산, 산, 산",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c0c8",
+   "text": "새, 새, 새",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c11c",
+   "text": "서, 서, 서",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c138",
+   "text": "세, 세, 세",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c18c",
+   "text": "소, 소, 소",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c190",
+   "text": "손, 손, 손",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c218",
+   "text": "수, 수, 수",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c2a4",
+   "text": "스, 스, 스",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c2dc",
+   "text": "시, 시, 시",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c544",
+   "text": "아, 아, 아",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c560",
+   "text": "애, 애, 애",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c5b4",
+   "text": "어, 어, 어",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c5d0",
+   "text": "에, 에, 에",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c624",
+   "text": "오, 오, 오",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c6b0",
+   "text": "우, 우, 우",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c720",
+   "text": "유, 유, 유",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c73c",
+   "text": "으, 으, 으",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c774",
+   "text": "이, 이, 이",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c790",
+   "text": "자, 자, 자",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c7ac",
+   "text": "재, 재, 재",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c800",
+   "text": "저, 저, 저",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c81c",
+   "text": "제, 제, 제",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c870",
+   "text": "조, 조, 조",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c8fc",
+   "text": "주, 주, 주",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c988",
+   "text": "즈, 즈, 즈",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c9c0",
+   "text": "지, 지, 지",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/c9d1",
+   "text": "집, 집, 집",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cc28",
+   "text": "차, 차, 차",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cc44",
+   "text": "채, 채, 채",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cc98",
+   "text": "처, 처, 처",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ccb4",
+   "text": "체, 체, 체",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cd08",
+   "text": "초, 초, 초",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cd94",
+   "text": "추, 추, 추",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ce20",
+   "text": "츠, 츠, 츠",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ce58",
+   "text": "치, 치, 치",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ce74",
+   "text": "카, 카, 카",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/ce90",
+   "text": "캐, 캐, 캐",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cee4",
+   "text": "커, 커, 커",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cf00",
+   "text": "케, 케, 케",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cf54",
+   "text": "코, 코, 코",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/cfe0",
+   "text": "쿠, 쿠, 쿠",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d06c",
+   "text": "크, 크, 크",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d0a4",
+   "text": "키, 키, 키",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d0c0",
+   "text": "타, 타, 타",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d0dc",
+   "text": "태, 태, 태",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d130",
+   "text": "터, 터, 터",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d14c",
+   "text": "테, 테, 테",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d1a0",
+   "text": "토, 토, 토",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d22c",
+   "text": "투, 투, 투",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d2b8",
+   "text": "트, 트, 트",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d2f0",
+   "text": "티, 티, 티",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d30c",
+   "text": "파, 파, 파",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d328",
+   "text": "패, 패, 패",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d37c",
+   "text": "퍼, 퍼, 퍼",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d398",
+   "text": "페, 페, 페",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d3ec",
+   "text": "포, 포, 포",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d478",
+   "text": "푸, 푸, 푸",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d504",
+   "text": "프, 프, 프",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d53c",
+   "text": "피, 피, 피",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d558",
+   "text": "하, 하, 하",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d574",
+   "text": "해, 해, 해",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d5c8",
+   "text": "허, 허, 허",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d5e4",
+   "text": "헤, 헤, 헤",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d638",
+   "text": "호, 호, 호",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d6c4",
+   "text": "후, 후, 후",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d750",
+   "text": "흐, 흐, 흐",
+   "voice": "clear"
+  },
+  {
+   "path": "syl/d788",
+   "text": "히, 히, 히",
+   "voice": "clear"
+  },
+  {
+   "path": "word/agi",
+   "text": "아기",
+   "voice": "clear"
+  },
+  {
+   "path": "word/nabi",
+   "text": "나비",
+   "voice": "clear"
+  },
+  {
+   "path": "word/oi",
+   "text": "오이",
+   "voice": "clear"
+  },
+  {
+   "path": "word/banana",
+   "text": "바나나",
+   "voice": "clear"
+  },
+  {
+   "path": "word/namu",
+   "text": "나무",
+   "voice": "clear"
+  },
+  {
+   "path": "word/moja",
+   "text": "모자",
+   "voice": "clear"
+  },
+  {
+   "path": "word/saja",
+   "text": "사자",
+   "voice": "clear"
+  },
+  {
+   "path": "word/gaji",
+   "text": "가지",
+   "voice": "clear"
+  },
+  {
+   "path": "word/baji",
+   "text": "바지",
+   "voice": "clear"
+  },
+  {
+   "path": "word/hama",
+   "text": "하마",
+   "voice": "clear"
+  },
+  {
+   "path": "word/jadu",
+   "text": "자두",
+   "voice": "clear"
+  },
+  {
+   "path": "word/ori",
+   "text": "오리",
+   "voice": "clear"
+  },
+  {
+   "path": "word/so",
+   "text": "소, 소, 소",
+   "voice": "clear"
+  },
+  {
+   "path": "word/dotori",
+   "text": "도토리",
+   "voice": "clear"
+  },
+  {
+   "path": "word/podo",
+   "text": "포도",
+   "voice": "clear"
+  },
+  {
+   "path": "word/cheese",
+   "text": "치즈",
+   "voice": "clear"
+  },
+  {
+   "path": "word/tomato",
+   "text": "토마토",
+   "voice": "clear"
+  },
+  {
+   "path": "word/juice",
+   "text": "주스",
+   "voice": "clear"
+  },
+  {
+   "path": "word/gorae",
+   "text": "고래",
+   "voice": "clear"
+  },
+  {
+   "path": "word/ge",
+   "text": "게, 게, 게",
+   "voice": "clear"
+  },
+  {
+   "path": "word/bae",
+   "text": "배, 배, 배",
+   "voice": "clear"
+  },
+  {
+   "path": "word/pado",
+   "text": "파도",
+   "voice": "clear"
+  },
+  {
+   "path": "word/piano",
+   "text": "피아노",
+   "voice": "clear"
+  },
+  {
+   "path": "word/jogae",
+   "text": "조개",
+   "voice": "clear"
+  },
+  {
+   "path": "word/gom",
+   "text": "곰, 곰, 곰",
+   "voice": "clear"
+  },
+  {
+   "path": "word/byeol",
+   "text": "별, 별, 별",
+   "voice": "clear"
+  },
+  {
+   "path": "word/dal",
+   "text": "달, 달, 달",
+   "voice": "clear"
+  },
+  {
+   "path": "word/san",
+   "text": "산, 산, 산",
+   "voice": "clear"
+  },
+  {
+   "path": "word/gong",
+   "text": "공, 공, 공",
+   "voice": "clear"
+  },
+  {
+   "path": "word/mun",
+   "text": "문, 문, 문",
+   "voice": "clear"
+  },
+  {
+   "path": "word/bam",
+   "text": "밤, 밤, 밤",
+   "voice": "clear"
+  },
+  {
+   "path": "word/gam",
+   "text": "감, 감, 감",
+   "voice": "clear"
+  },
+  {
+   "path": "word/nun",
+   "text": "눈, 눈, 눈",
+   "voice": "clear"
+  },
+  {
+   "path": "word/son",
+   "text": "손, 손, 손",
+   "voice": "clear"
+  },
+  {
+   "path": "word/bal",
+   "text": "발, 발, 발",
+   "voice": "clear"
+  },
+  {
+   "path": "word/jip",
+   "text": "집, 집, 집",
+   "voice": "clear"
+  },
+  {
+   "path": "word/usan",
+   "text": "우산",
+   "voice": "clear"
+  },
+  {
+   "path": "word/subak",
+   "text": "수박",
+   "voice": "clear"
+  },
+  {
+   "path": "word/geobugi",
+   "text": "거북이",
+   "voice": "clear"
+  },
+  {
+   "path": "word/mulgogi",
+   "text": "물고기",
+   "voice": "clear"
+  },
+  {
+   "path": "word/goguma",
+   "text": "고구마",
+   "voice": "clear"
+  },
+  {
+   "path": "word/uyu",
+   "text": "우유",
+   "voice": "clear"
+  },
+  {
+   "path": "word/sagwa",
+   "text": "사과",
+   "voice": "clear"
+  },
+  {
+   "path": "word/ttalgi",
+   "text": "딸기",
+   "voice": "clear"
+  },
+  {
+   "path": "word/lemon",
+   "text": "레몬",
+   "voice": "clear"
+  },
+  {
+   "path": "word/bulgasari",
+   "text": "불가사리",
+   "voice": "clear"
+  },
+  {
+   "path": "word/kokiri",
+   "text": "코끼리",
+   "voice": "clear"
+  },
+  {
+   "path": "word/tokki",
+   "text": "토끼",
+   "voice": "clear"
+  },
+  {
+   "path": "line/p1",
+   "text": "와, 정말 잘했어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p2",
+   "text": "멋져요!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p3",
+   "text": "딩동댕! 맞았어요!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p4",
+   "text": "우와, 최고야!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p5",
+   "text": "대단해, 대단해!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p6",
+   "text": "짝짝짝! 잘했어요!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p7",
+   "text": "역시 별콩이 친구!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p8",
+   "text": "반짝반짝, 정답이에요!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p9",
+   "text": "정말 똑똑하다!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/p10",
+   "text": "오예! 또 맞췄네!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/r1",
+   "text": "어? 다시 해볼까?",
+   "voice": "guide"
+  },
+  {
+   "path": "line/r2",
+   "text": "괜찮아, 한 번 더!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/r3",
+   "text": "이 소리를 잘 들어봐.",
+   "voice": "guide"
+  },
+  {
+   "path": "line/r4",
+   "text": "거의 다 왔어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/r5",
+   "text": "천천히, 다시 해보자.",
+   "voice": "guide"
+  },
+  {
+   "path": "line/hello_first",
+   "text": "안녕! 나는 별콩이야. 같이 놀자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/welcome",
+   "text": "보고 싶었어! 어서 와!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/find_sound",
+   "text": "이 소리 어디 있지?",
+   "voice": "guide"
+  },
+  {
+   "path": "line/find_pic",
+   "text": "어떤 그림일까?",
+   "voice": "guide"
+  },
+  {
+   "path": "line/find_word",
+   "text": "이 글자는 뭐라고 읽을까?",
+   "voice": "guide"
+  },
+  {
+   "path": "line/merge_intro",
+   "text": "글자를 합체해 보자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/merge_hint",
+   "text": "자음 요정과 모음 요정을 합체 기계에 넣어 줘!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/trace_intro",
+   "text": "별빛을 따라 써 보자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/cook_intro",
+   "text": "손님이 기다려요! 재료를 순서대로 넣어 주세요.",
+   "voice": "guide"
+  },
+  {
+   "path": "line/match_intro",
+   "text": "짝꿍을 찾아보자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/boss_intro",
+   "text": "쉿구름이 소리를 훔쳐갔어! 소리를 들려줘서 물리치자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/boss_win",
+   "text": "쉿구름이 웃었어요! 소리가 돌아왔어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/door",
+   "text": "문을 골라 봐!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/chest_pick",
+   "text": "상자를 하나 골라 봐!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/new_letters",
+   "text": "새로운 글자 친구를 만나 보자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/hatch",
+   "text": "와! 별콩이가 알에서 깨어났어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/evolve",
+   "text": "별콩이가 쑥쑥 자랐어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/bye",
+   "text": "오늘은 여기까지! 내일 또 만나자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/sleepy",
+   "text": "별콩이가 졸려요. 잘 자!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/new_card",
+   "text": "새 친구가 생겼어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/golden",
+   "text": "황금 요정이다! 잡아라!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/rescue",
+   "text": "숨어 있던 요정을 구했어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/combo",
+   "text": "대단해! 연속으로 맞췄어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/great_day",
+   "text": "정말 멋진 하루였어!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/tap_me",
+   "text": "나를 눌러 봐!",
+   "voice": "guide"
+  },
+  {
+   "path": "line/parent",
+   "text": "어른이 도와주세요.",
+   "voice": "guide"
+  }
+ ],
+ "sfx": [
+  {
+   "path": "sfx/tap",
+   "prompt": "soft cute bubble pop tap sound, short, gentle",
+   "seconds": 0.6
+  },
+  {
+   "path": "sfx/correct",
+   "prompt": "bright magical sparkle chime ascending, happy kids game success, short",
+   "seconds": 1.2
+  },
+  {
+   "path": "sfx/wrong",
+   "prompt": "gentle soft wobble boing, friendly, not negative, very short",
+   "seconds": 0.7
+  },
+  {
+   "path": "sfx/pop",
+   "prompt": "balloon pop with tiny sparkle, cute, short",
+   "seconds": 0.8
+  },
+  {
+   "path": "sfx/merge",
+   "prompt": "magical poof whoosh with twinkling sparkles, machine merge, kids game",
+   "seconds": 1.6
+  },
+  {
+   "path": "sfx/star",
+   "prompt": "collecting a shiny star coin ding, cute",
+   "seconds": 0.8
+  },
+  {
+   "path": "sfx/chest",
+   "prompt": "treasure chest opening with magical fanfare and sparkles, kids game, joyful",
+   "seconds": 2.5
+  },
+  {
+   "path": "sfx/evolve",
+   "prompt": "magical growth transformation with rising choir and sparkles, joyful kids game",
+   "seconds": 3.0
+  },
+  {
+   "path": "sfx/whoosh",
+   "prompt": "soft airy whoosh transition, light, kids game",
+   "seconds": 0.8
+  },
+  {
+   "path": "sfx/flip",
+   "prompt": "card flip soft click, cute",
+   "seconds": 0.5
+  },
+  {
+   "path": "sfx/door",
+   "prompt": "cute wooden door creak open with a magical sparkle",
+   "seconds": 1.2
+  },
+  {
+   "path": "sfx/boss_hit",
+   "prompt": "cartoon magical beam hit with cute impact and sparkle, not violent",
+   "seconds": 1.2
+  },
+  {
+   "path": "sfx/boss_win",
+   "prompt": "cheerful victory jingle with a soft rainbow glissando, kids game",
+   "seconds": 2.5
+  },
+  {
+   "path": "sfx/golden",
+   "prompt": "special rare golden sparkle shimmer jingle, magical",
+   "seconds": 1.5
+  },
+  {
+   "path": "sfx/hatch",
+   "prompt": "egg cracking gently then magical sparkle chime and a baby creature chirp, cute",
+   "seconds": 2.5
+  }
+ ]
+}

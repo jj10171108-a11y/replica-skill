@@ -1,0 +1,1481 @@
+{
+"_verify": {
+"name/3131": {
+"heard": "기역.",
+"k": "ec9436deb9c9",
+"s": "ok",
+"takes": 4
+},
+"name/3134": {
+"heard": "니은.",
+"k": "936894fe4764",
+"s": "ok",
+"takes": 1
+},
+"name/3137": {
+"heard": "디귿.",
+"k": "1fc73be14f13",
+"s": "ok",
+"takes": 1
+},
+"name/3139": {
+"heard": "리을.",
+"k": "553fc64efabe",
+"s": "ok",
+"takes": 1
+},
+"name/3141": {
+"heard": "미음.",
+"k": "ece31c444d16",
+"s": "ok",
+"takes": 2
+},
+"name/3142": {
+"heard": "비읍.",
+"k": "499afd99c933",
+"s": "ok",
+"takes": 2
+},
+"name/3145": {
+"heard": "시옷.",
+"k": "9971a1e72cbe",
+"s": "ok",
+"takes": 4
+},
+"name/3147": {
+"heard": "이응.",
+"k": "cef6c3b69ce9",
+"s": "ok",
+"takes": 1
+},
+"name/3148": {
+"heard": "7일.",
+"k": "0c18ed63d5b7",
+"s": "unverified",
+"takes": 10
+},
+"name/314a": {
+"heard": "시.",
+"k": "503d51416b7c",
+"s": "unverified",
+"takes": 10
+},
+"name/314b": {
+"heard": "키읔.",
+"k": "167dfd1b386b",
+"s": "ok",
+"takes": 2
+},
+"name/314c": {
+"heard": "티읕.",
+"k": "09aab6250345",
+"s": "ok",
+"takes": 5
+},
+"name/314d": {
+"heard": "피읖.",
+"k": "2f5743e0dcab",
+"s": "ok",
+"takes": 2
+},
+"name/314e": {
+"heard": "히읗.",
+"k": "661212eb5100",
+"s": "ok",
+"takes": 1
+},
+"name/314f": {
+"heard": "아, 아, 아.",
+"k": "6ac61573906a",
+"s": "ok",
+"takes": 1
+},
+"name/3150": {
+"heard": "에, 에, 에.",
+"k": "74d106e51f40",
+"s": "ok",
+"takes": 1
+},
+"name/3153": {
+"heard": "어, 어, 어?",
+"k": "3ec456166dac",
+"s": "ok",
+"takes": 2
+},
+"name/3154": {
+"heard": "에, 에, 에.",
+"k": "5ec5f08add43",
+"s": "ok",
+"takes": 1
+},
+"name/3157": {
+"heard": "오, 오, 오.",
+"k": "3a9a84d76552",
+"s": "ok",
+"takes": 1
+},
+"name/315c": {
+"heard": "우, 우, 우.",
+"k": "cb616cd62dda",
+"s": "ok",
+"takes": 1
+},
+"name/3161": {
+"heard": "으, 으, 으.",
+"k": "5b731571079d",
+"s": "ok",
+"takes": 1
+},
+"name/3163": {
+"heard": "이, 이, 이.",
+"k": "a214685181ae",
+"s": "ok",
+"takes": 1
+},
+"syl/ac00": {
+"heard": "가, 가, 가.",
+"k": "fa58912ab766",
+"s": "ok",
+"takes": 1
+},
+"syl/ac10": {
+"heard": "감감감.",
+"k": "7c53860b3493",
+"s": "ok",
+"takes": 1
+},
+"syl/ac1c": {
+"heard": "개, 개, 개.",
+"k": "ca004118fcd7",
+"s": "ok",
+"takes": 1
+},
+"syl/ac70": {
+"heard": "거, 거, 거.",
+"k": "fd5d5f7ce08a",
+"s": "ok",
+"takes": 1
+},
+"syl/ac8c": {
+"heard": "개, 개, 개.",
+"k": "c70f6b6ab1fb",
+"s": "ok",
+"takes": 1
+},
+"syl/ace0": {
+"heard": "고, 고, 고.",
+"k": "48bbc04c7408",
+"s": "ok",
+"takes": 1
+},
+"syl/acf0": {
+"heard": "곰곰곰.",
+"k": "8266f3bd2875",
+"s": "ok",
+"takes": 2
+},
+"syl/acf5": {
+"heard": "공, 공, 공.",
+"k": "52ac1907bbcf",
+"s": "ok",
+"takes": 1
+},
+"syl/acfc": {
+"heard": "과과과.",
+"k": "bc81418925d8",
+"s": "ok",
+"takes": 2
+},
+"syl/ad6c": {
+"heard": "구구구.",
+"k": "1a0b89775bca",
+"s": "ok",
+"takes": 4
+},
+"syl/adf8": {
+"heard": "그, 그, 그...",
+"k": "a43e3101e8f5",
+"s": "ok",
+"takes": 1
+},
+"syl/ae30": {
+"heard": "기, 기, 기.",
+"k": "3b8ffc0a8db7",
+"s": "ok",
+"takes": 2
+},
+"syl/b07c": {
+"heard": "끼끼끼.",
+"k": "7d31e93f37d3",
+"s": "ok",
+"takes": 5
+},
+"syl/b098": {
+"heard": "나나나.",
+"k": "aaa4b32fdd6f",
+"s": "ok",
+"takes": 1
+},
+"syl/b0b4": {
+"heard": "네, 네, 네.",
+"k": "b9f4837de721",
+"s": "ok",
+"takes": 1
+},
+"syl/b108": {
+"heard": "너, 너, 너.",
+"k": "450ae5da3f16",
+"s": "ok",
+"takes": 1
+},
+"syl/b124": {
+"heard": "네, 네, 네.",
+"k": "c1f0ec530faa",
+"s": "ok",
+"takes": 1
+},
+"syl/b178": {
+"heard": "No, no, no.",
+"k": "2d103224bd84",
+"s": "unverified",
+"takes": 10
+},
+"syl/b204": {
+"heard": "누누누.",
+"k": "6b457aec8388",
+"s": "ok",
+"takes": 1
+},
+"syl/b208": {
+"heard": "눈, 눈, 눈.",
+"k": "cc820b1a3dfe",
+"s": "ok",
+"takes": 1
+},
+"syl/b290": {
+"heard": "느, 느, 느.",
+"k": "6dffedd61824",
+"s": "ok",
+"takes": 1
+},
+"syl/b2c8": {
+"heard": "니, 니, 니.",
+"k": "8b1f291d239d",
+"s": "ok",
+"takes": 2
+},
+"syl/b2e4": {
+"heard": "다, 다, 다.",
+"k": "ca38ee8823ff",
+"s": "ok",
+"takes": 1
+},
+"syl/b2ec": {
+"heard": "달달달.",
+"k": "061e0987fe56",
+"s": "ok",
+"takes": 1
+},
+"syl/b300": {
+"heard": "대, 대, 대.",
+"k": "4deaba23e142",
+"s": "ok",
+"takes": 1
+},
+"syl/b354": {
+"heard": "더, 더, 더.",
+"k": "e37324fa6041",
+"s": "ok",
+"takes": 2
+},
+"syl/b370": {
+"heard": "대, 대, 대.",
+"k": "6871308b1553",
+"s": "ok",
+"takes": 1
+},
+"syl/b3c4": {
+"heard": "도, 도, 도.",
+"k": "1fb595e367e8",
+"s": "ok",
+"takes": 1
+},
+"syl/b450": {
+"heard": "두두두.",
+"k": "8612eee14758",
+"s": "ok",
+"takes": 1
+},
+"syl/b4dc": {
+"heard": "드, 드, 드.",
+"k": "937dd08c2365",
+"s": "ok",
+"takes": 1
+},
+"syl/b514": {
+"heard": "디디디.",
+"k": "bbf7c48ecdf4",
+"s": "ok",
+"takes": 3
+},
+"syl/b538": {
+"heard": "딸, 딸, 딸.",
+"k": "8b3e63eb86ee",
+"s": "ok",
+"takes": 1
+},
+"syl/b77c": {
+"heard": "라라라.",
+"k": "d1faa81cdf90",
+"s": "ok",
+"takes": 3
+},
+"syl/b798": {
+"heard": "레, 레, 레.",
+"k": "d11bcaefb799",
+"s": "ok",
+"takes": 5
+},
+"syl/b7ec": {
+"heard": "러, 러, 러.",
+"k": "433ac0d1fa7e",
+"s": "ok",
+"takes": 1
+},
+"syl/b808": {
+"heard": "래, 래, 래.",
+"k": "6f54487e8316",
+"s": "ok",
+"takes": 1
+},
+"syl/b85c": {
+"heard": "로, 로, 로.",
+"k": "21c8cb309eae",
+"s": "ok",
+"takes": 1
+},
+"syl/b8e8": {
+"heard": "루루루.",
+"k": "aa412d7ebd55",
+"s": "ok",
+"takes": 3
+},
+"syl/b974": {
+"heard": "르, 르, 르.",
+"k": "390bc4523656",
+"s": "ok",
+"takes": 1
+},
+"syl/b9ac": {
+"heard": "리, 리, 리.",
+"k": "eeddb0aea8fd",
+"s": "ok",
+"takes": 1
+},
+"syl/b9c8": {
+"heard": "마마, 마.",
+"k": "ddec4a0410b1",
+"s": "ok",
+"takes": 1
+},
+"syl/b9e4": {
+"heard": "메, 메, 메.",
+"k": "0b274fe5dcfe",
+"s": "ok",
+"takes": 1
+},
+"syl/ba38": {
+"heard": "머, 머, 머.",
+"k": "273162c8ea3d",
+"s": "ok",
+"takes": 1
+},
+"syl/ba54": {
+"heard": "매, 매, 매.",
+"k": "8751cb3bc443",
+"s": "ok",
+"takes": 1
+},
+"syl/baa8": {
+"heard": "모모모.",
+"k": "9467c2e3fd34",
+"s": "ok",
+"takes": 1
+},
+"syl/baac": {
+"heard": "문, 문, 문.",
+"k": "cba84526d32e",
+"s": "unverified",
+"takes": 10
+},
+"syl/bb34": {
+"heard": "무무무.",
+"k": "4b4af9f03b78",
+"s": "ok",
+"takes": 1
+},
+"syl/bb38": {
+"heard": "문, 문, 문.",
+"k": "64c564d27a89",
+"s": "ok",
+"takes": 1
+},
+"syl/bb3c": {
+"heard": "물, 물, 물.",
+"k": "fca231053c39",
+"s": "ok",
+"takes": 1
+},
+"syl/bbc0": {
+"heard": "므. 므. 므.",
+"k": "b87f8cefabb7",
+"s": "ok",
+"takes": 1
+},
+"syl/bbf8": {
+"heard": "미, 미, 미.",
+"k": "339d4b91c817",
+"s": "ok",
+"takes": 1
+},
+"syl/bc14": {
+"heard": "바, 바, 바.",
+"k": "8bac179192b7",
+"s": "ok",
+"takes": 1
+},
+"syl/bc15": {
+"heard": "학, 팍, 팍.",
+"k": "4df35012e8f2",
+"s": "unverified",
+"takes": 10
+},
+"syl/bc1c": {
+"heard": "발, 발, 발.",
+"k": "ee62296eac51",
+"s": "ok",
+"takes": 1
+},
+"syl/bc24": {
+"heard": "밤, 밤, 밤.",
+"k": "2e7ef4bb0212",
+"s": "ok",
+"takes": 1
+},
+"syl/bc30": {
+"heard": "배, 배, 배.",
+"k": "c5de4933f2a9",
+"s": "ok",
+"takes": 1
+},
+"syl/bc84": {
+"heard": "퍼, 퍼, 퍼.",
+"k": "d7461976c188",
+"s": "unverified",
+"takes": 10
+},
+"syl/bca0": {
+"heard": "배, 배, 배.",
+"k": "0ffc18a45412",
+"s": "ok",
+"takes": 1
+},
+"syl/bcc4": {
+"heard": "별, 별, 별.",
+"k": "9d0f34d2d3ff",
+"s": "ok",
+"takes": 1
+},
+"syl/bcf4": {
+"heard": "보보보.",
+"k": "41c7b2732e09",
+"s": "ok",
+"takes": 4
+},
+"syl/bd80": {
+"heard": "부, 부, 부.",
+"k": "3bdc6c88a11e",
+"s": "ok",
+"takes": 1
+},
+"syl/bd81": {
+"heard": "북북북.",
+"k": "5059488f4089",
+"s": "ok",
+"takes": 1
+},
+"syl/bd88": {
+"heard": "불, 불, 불.",
+"k": "ea39d009b627",
+"s": "ok",
+"takes": 1
+},
+"syl/be0c": {
+"heard": "브, 브, 브.",
+"k": "60d9e7140dff",
+"s": "ok",
+"takes": 1
+},
+"syl/be44": {
+"heard": "비비비.",
+"k": "c4d2161b2d82",
+"s": "ok",
+"takes": 1
+},
+"syl/c0ac": {
+"heard": "사사사.",
+"k": "fe17d554ab5e",
+"s": "ok",
+"takes": 1
+},
+"syl/c0b0": {
+"heard": "산, 산, 산.",
+"k": "686b05c627ba",
+"s": "ok",
+"takes": 1
+},
+"syl/c0c8": {
+"heard": "세, 세, 세.",
+"k": "d7c58581d2b7",
+"s": "ok",
+"takes": 1
+},
+"syl/c11c": {
+"heard": "서, 서, 서.",
+"k": "d76dc7c2ea4a",
+"s": "ok",
+"takes": 1
+},
+"syl/c138": {
+"heard": "세, 세, 세.",
+"k": "e56f5764295a",
+"s": "ok",
+"takes": 1
+},
+"syl/c18c": {
+"heard": "소, 소, 소.",
+"k": "f5d4b9ad1d62",
+"s": "ok",
+"takes": 4
+},
+"syl/c190": {
+"heard": "손, 손, 손.",
+"k": "63b3edd9e5dc",
+"s": "ok",
+"takes": 1
+},
+"syl/c218": {
+"heard": "수수수.",
+"k": "44f218d31468",
+"s": "ok",
+"takes": 1
+},
+"syl/c2a4": {
+"heard": "스, 스, 스.",
+"k": "7dc62bb2a091",
+"s": "ok",
+"takes": 1
+},
+"syl/c2dc": {
+"heard": "시, 시, 시.",
+"k": "b28a86429705",
+"s": "ok",
+"takes": 3
+},
+"syl/c544": {
+"heard": "아, 아, 아.",
+"k": "6ac61573906a",
+"s": "ok",
+"takes": 1
+},
+"syl/c560": {
+"heard": "에, 에, 에.",
+"k": "74d106e51f40",
+"s": "ok",
+"takes": 1
+},
+"syl/c5b4": {
+"heard": "어, 어, 어?",
+"k": "3ec456166dac",
+"s": "ok",
+"takes": 2
+},
+"syl/c5d0": {
+"heard": "에, 에, 에.",
+"k": "5ec5f08add43",
+"s": "ok",
+"takes": 1
+},
+"syl/c624": {
+"heard": "오, 오, 오.",
+"k": "3a9a84d76552",
+"s": "ok",
+"takes": 1
+},
+"syl/c6b0": {
+"heard": "우, 우, 우.",
+"k": "cb616cd62dda",
+"s": "ok",
+"takes": 1
+},
+"syl/c720": {
+"heard": "유, 유, 유.",
+"k": "6cf6a1d5efaf",
+"s": "ok",
+"takes": 1
+},
+"syl/c73c": {
+"heard": "으, 으, 으.",
+"k": "5b731571079d",
+"s": "ok",
+"takes": 1
+},
+"syl/c774": {
+"heard": "2, 2, 2.",
+"k": "a214685181ae",
+"s": "unverified",
+"takes": 10
+},
+"syl/c790": {
+"heard": "자, 자, 자.",
+"k": "408e10b0ff56",
+"s": "ok",
+"takes": 1
+},
+"syl/c7ac": {
+"heard": "재재재.",
+"k": "b62437a1ede9",
+"s": "ok",
+"takes": 1
+},
+"syl/c800": {
+"heard": "저, 저, 저.",
+"k": "2e248a96542f",
+"s": "ok",
+"takes": 1
+},
+"syl/c81c": {
+"heard": "재, 재, 재.",
+"k": "ebbb730839e2",
+"s": "ok",
+"takes": 1
+},
+"syl/c870": {
+"heard": "조, 조, 조.",
+"k": "94eac54f5eb7",
+"s": "ok",
+"takes": 1
+},
+"syl/c8fc": {
+"heard": "주, 주, 주.",
+"k": "d47c9fc96ded",
+"s": "ok",
+"takes": 2
+},
+"syl/c988": {
+"heard": "즈, 즈, 즈.",
+"k": "a90217b0c0a0",
+"s": "ok",
+"takes": 1
+},
+"syl/c9c0": {
+"heard": "지, 지, 지.",
+"k": "a457eaee8108",
+"s": "ok",
+"takes": 1
+},
+"syl/c9d1": {
+"heard": "집집집.",
+"k": "b3728cacc465",
+"s": "ok",
+"takes": 1
+},
+"syl/cc28": {
+"heard": "차, 차, 차.",
+"k": "f289adcb9e36",
+"s": "ok",
+"takes": 1
+},
+"syl/cc44": {
+"heard": "체, 체, 체.",
+"k": "98b1c0e5c3ee",
+"s": "ok",
+"takes": 1
+},
+"syl/cc98": {
+"heard": "처, 처, 처.",
+"k": "da7a292974b7",
+"s": "ok",
+"takes": 1
+},
+"syl/ccb4": {
+"heard": "체체체.",
+"k": "0e468cf4c738",
+"s": "ok",
+"takes": 1
+},
+"syl/cd08": {
+"heard": "초, 초, 초.",
+"k": "27eaa207308e",
+"s": "ok",
+"takes": 3
+},
+"syl/cd94": {
+"heard": "추, 추, 추.",
+"k": "97e5684bd4ba",
+"s": "ok",
+"takes": 1
+},
+"syl/ce20": {
+"heard": "츠, 츠, 츠.",
+"k": "6d4874485616",
+"s": "ok",
+"takes": 1
+},
+"syl/ce58": {
+"heard": "치치치.",
+"k": "1c1983645337",
+"s": "ok",
+"takes": 4
+},
+"syl/ce74": {
+"heard": "카카카.",
+"k": "d88ec6cf6642",
+"s": "ok",
+"takes": 1
+},
+"syl/ce90": {
+"heard": "케, 케, 케.",
+"k": "1f244d8f10b5",
+"s": "ok",
+"takes": 1
+},
+"syl/cee4": {
+"heard": "커, 커, 커.",
+"k": "995d02cec41d",
+"s": "ok",
+"takes": 1
+},
+"syl/cf00": {
+"heard": "케, 케, 케.",
+"k": "ea3fc3951627",
+"s": "ok",
+"takes": 1
+},
+"syl/cf54": {
+"heard": "코코코.",
+"k": "5bdf7aceb3f1",
+"s": "ok",
+"takes": 1
+},
+"syl/cfe0": {
+"heard": "쿠, 쿠, 쿠.",
+"k": "a84350cad51c",
+"s": "ok",
+"takes": 1
+},
+"syl/d06c": {
+"heard": "크크크.",
+"k": "e8044871e44e",
+"s": "ok",
+"takes": 1
+},
+"syl/d0a4": {
+"heard": "키, 키, 키.",
+"k": "0bd01992a495",
+"s": "ok",
+"takes": 1
+},
+"syl/d0c0": {
+"heard": "타, 타, 타.",
+"k": "669c947eaa1d",
+"s": "ok",
+"takes": 1
+},
+"syl/d0dc": {
+"heard": "테, 테, 테.",
+"k": "5d0a9a874436",
+"s": "ok",
+"takes": 1
+},
+"syl/d130": {
+"heard": "터, 터, 터.",
+"k": "02d6029c6ec1",
+"s": "ok",
+"takes": 1
+},
+"syl/d14c": {
+"heard": "테테테?",
+"k": "080d069f5b96",
+"s": "ok",
+"takes": 5
+},
+"syl/d1a0": {
+"heard": "토토토.",
+"k": "52795dcdbc37",
+"s": "ok",
+"takes": 2
+},
+"syl/d22c": {
+"heard": "투, 투, 투.",
+"k": "f6f5501aa9b6",
+"s": "ok",
+"takes": 1
+},
+"syl/d2b8": {
+"heard": "트, 트, 트.",
+"k": "3ba389f62175",
+"s": "ok",
+"takes": 1
+},
+"syl/d2f0": {
+"heard": "티, 티, 티.",
+"k": "3985d18b602d",
+"s": "ok",
+"takes": 1
+},
+"syl/d30c": {
+"heard": "파파파.",
+"k": "43b4146d1510",
+"s": "ok",
+"takes": 1
+},
+"syl/d328": {
+"heard": "페페페.",
+"k": "1b2bb80a7933",
+"s": "ok",
+"takes": 5
+},
+"syl/d37c": {
+"heard": "퍼, 퍼, 퍼.",
+"k": "d401ef37593d",
+"s": "ok",
+"takes": 1
+},
+"syl/d398": {
+"heard": "페페페.",
+"k": "3f8ec64e85d0",
+"s": "ok",
+"takes": 3
+},
+"syl/d3ec": {
+"heard": "포포포.",
+"k": "e7365109ea07",
+"s": "ok",
+"takes": 1
+},
+"syl/d478": {
+"heard": "푸푸푸.",
+"k": "5ccfff7d83cc",
+"s": "ok",
+"takes": 1
+},
+"syl/d504": {
+"heard": "프. 프. 프.",
+"k": "3fe4a6f25c99",
+"s": "ok",
+"takes": 1
+},
+"syl/d53c": {
+"heard": "피, 피, 피.",
+"k": "8821ee21ebf0",
+"s": "ok",
+"takes": 3
+},
+"syl/d558": {
+"heard": "하하하.",
+"k": "0ffb5e696fb0",
+"s": "ok",
+"takes": 1
+},
+"syl/d574": {
+"heard": "헤, 헤, 헤.",
+"k": "3d653f8f73c7",
+"s": "ok",
+"takes": 1
+},
+"syl/d5c8": {
+"heard": "허허허.",
+"k": "14e09255c63b",
+"s": "ok",
+"takes": 1
+},
+"syl/d5e4": {
+"heard": "헤, 헤, 헤.",
+"k": "56b725893ffb",
+"s": "ok",
+"takes": 5
+},
+"syl/d638": {
+"heard": "호호호.",
+"k": "f4616c0e9df6",
+"s": "ok",
+"takes": 2
+},
+"syl/d6c4": {
+"heard": "후, 후, 후.",
+"k": "7cc95c84d3ac",
+"s": "ok",
+"takes": 1
+},
+"syl/d750": {
+"heard": "",
+"k": "1d8101abef60",
+"s": "unverified",
+"takes": 10
+},
+"syl/d788": {
+"heard": "",
+"k": "0948a243ad9b",
+"s": "unverified",
+"takes": 10
+},
+"word/agi": {
+"heard": "아기.",
+"k": "bda5d2b1822b",
+"s": "ok",
+"takes": 3
+},
+"word/bae": {
+"heard": "배, 배, 배.",
+"k": "c5de4933f2a9",
+"s": "ok",
+"takes": 1
+},
+"word/baji": {
+"heard": "바지.",
+"k": "c65dff06b1ec",
+"s": "ok",
+"takes": 1
+},
+"word/bal": {
+"heard": "발, 발, 발.",
+"k": "ee62296eac51",
+"s": "ok",
+"takes": 1
+},
+"word/bam": {
+"heard": "밤, 밤, 밤.",
+"k": "2e7ef4bb0212",
+"s": "ok",
+"takes": 1
+},
+"word/banana": {
+"heard": "바나나.",
+"k": "bf731d138c46",
+"s": "ok",
+"takes": 1
+},
+"word/bulgasari": {
+"heard": "불가사리.",
+"k": "c00a29fcb39e",
+"s": "ok",
+"takes": 1
+},
+"word/byeol": {
+"heard": "별, 별, 별.",
+"k": "9d0f34d2d3ff",
+"s": "ok",
+"takes": 1
+},
+"word/cheese": {
+"heard": "치즈.",
+"k": "aaadaf0435ec",
+"s": "ok",
+"takes": 1
+},
+"word/dal": {
+"heard": "달달달.",
+"k": "061e0987fe56",
+"s": "ok",
+"takes": 1
+},
+"word/dotori": {
+"heard": "도토리.",
+"k": "b10a3ad0fc60",
+"s": "ok",
+"takes": 1
+},
+"word/gaji": {
+"heard": "가지.",
+"k": "db0cc60c4e8b",
+"s": "ok",
+"takes": 3
+},
+"word/gam": {
+"heard": "감감감.",
+"k": "7c53860b3493",
+"s": "ok",
+"takes": 1
+},
+"word/ge": {
+"heard": "개, 개, 개.",
+"k": "c70f6b6ab1fb",
+"s": "ok",
+"takes": 1
+},
+"word/geobugi": {
+"heard": "거북이?",
+"k": "3b05ec632a6a",
+"s": "ok",
+"takes": 5
+},
+"word/goguma": {
+"heard": "고구마.",
+"k": "baf2a72da468",
+"s": "ok",
+"takes": 1
+},
+"word/gom": {
+"heard": "곰, 곰, 곰.",
+"k": "8266f3bd2875",
+"s": "ok",
+"takes": 1
+},
+"word/gong": {
+"heard": "공, 공, 공.",
+"k": "52ac1907bbcf",
+"s": "ok",
+"takes": 1
+},
+"word/gorae": {
+"heard": "고래.",
+"k": "b8d54ac5370a",
+"s": "ok",
+"takes": 2
+},
+"word/hama": {
+"heard": "하마.",
+"k": "f59d36e4a3ed",
+"s": "ok",
+"takes": 1
+},
+"word/jadu": {
+"heard": "자두.",
+"k": "fd26d5b7512d",
+"s": "ok",
+"takes": 1
+},
+"word/jip": {
+"heard": "집집집.",
+"k": "b3728cacc465",
+"s": "ok",
+"takes": 1
+},
+"word/jogae": {
+"heard": "조개.",
+"k": "aab3ebcfff0c",
+"s": "ok",
+"takes": 1
+},
+"word/juice": {
+"heard": "주스.",
+"k": "a692a0557614",
+"s": "ok",
+"takes": 1
+},
+"word/kokiri": {
+"heard": "코끼리?",
+"k": "42e4eeeabaa2",
+"s": "ok",
+"takes": 1
+},
+"word/lemon": {
+"heard": "레몬.",
+"k": "02a077ada468",
+"s": "ok",
+"takes": 1
+},
+"word/moja": {
+"heard": "모자.",
+"k": "533062b6ad05",
+"s": "ok",
+"takes": 1
+},
+"word/mulgogi": {
+"heard": "물고기.",
+"k": "35f16118bc6b",
+"s": "ok",
+"takes": 1
+},
+"word/mun": {
+"heard": "문, 문, 문.",
+"k": "64c564d27a89",
+"s": "ok",
+"takes": 1
+},
+"word/nabi": {
+"heard": "나비.",
+"k": "a22d0feff653",
+"s": "ok",
+"takes": 1
+},
+"word/namu": {
+"heard": "나무.",
+"k": "2c98a3959b6b",
+"s": "ok",
+"takes": 1
+},
+"word/nun": {
+"heard": "눈, 눈, 눈?",
+"k": "cc820b1a3dfe",
+"s": "ok",
+"takes": 1
+},
+"word/oi": {
+"heard": "오이.",
+"k": "9ce7505c30c0",
+"s": "ok",
+"takes": 1
+},
+"word/ori": {
+"heard": "오리.",
+"k": "4178c92f456a",
+"s": "ok",
+"takes": 3
+},
+"word/pado": {
+"heard": "파도.",
+"k": "d73c90208860",
+"s": "ok",
+"takes": 1
+},
+"word/piano": {
+"heard": "피아노.",
+"k": "66b315dc03d1",
+"s": "ok",
+"takes": 3
+},
+"word/podo": {
+"heard": "포도.",
+"k": "dadfffe659c7",
+"s": "ok",
+"takes": 1
+},
+"word/sagwa": {
+"heard": "사과.",
+"k": "75e62e22ff76",
+"s": "ok",
+"takes": 1
+},
+"word/saja": {
+"heard": "사자.",
+"k": "74a767cabce4",
+"s": "ok",
+"takes": 1
+},
+"word/san": {
+"heard": "산, 산, 산.",
+"k": "686b05c627ba",
+"s": "ok",
+"takes": 1
+},
+"word/so": {
+"heard": "소, 소, 소.",
+"k": "f5d4b9ad1d62",
+"s": "ok",
+"takes": 1
+},
+"word/son": {
+"heard": "손, 손, 손.",
+"k": "63b3edd9e5dc",
+"s": "ok",
+"takes": 1
+},
+"word/subak": {
+"heard": "수박.",
+"k": "ad7b7ea248ad",
+"s": "ok",
+"takes": 1
+},
+"word/tokki": {
+"heard": "토끼.",
+"k": "a889f0c85b8e",
+"s": "ok",
+"takes": 1
+},
+"word/tomato": {
+"heard": "토마토.",
+"k": "1fae6b3b274c",
+"s": "ok",
+"takes": 2
+},
+"word/ttalgi": {
+"heard": "딸기.",
+"k": "1ee79a30bb10",
+"s": "ok",
+"takes": 1
+},
+"word/usan": {
+"heard": "우산.",
+"k": "1dbedf320ed4",
+"s": "ok",
+"takes": 1
+},
+"word/uyu": {
+"heard": "우유.",
+"k": "ee1801aa0a94",
+"s": "ok",
+"takes": 1
+}
+},
+"line/boss_intro": "dae12113dbb7",
+"line/boss_win": "186a8d9f4838",
+"line/bye": "8a214ab1bf66",
+"line/chest_pick": "7a8b1197b223",
+"line/combo": "7bfd745ca18b",
+"line/cook_intro": "867cc2163c5d",
+"line/door": "fffa583c4301",
+"line/evolve": "4a6603a98a47",
+"line/find_pic": "c2834aa8ef46",
+"line/find_sound": "5e96dedfc8f6",
+"line/find_word": "212ea4c6e1b1",
+"line/golden": "9e8c6ec40aeb",
+"line/great_day": "420e0379ef84",
+"line/hatch": "f3817d57fb5e",
+"line/hello_first": "89c34bd9d1b8",
+"line/match_intro": "1507439f01e0",
+"line/merge_hint": "0f2fbf2826f6",
+"line/merge_intro": "a7da52a875bd",
+"line/new_card": "bf7afac5fc23",
+"line/new_letters": "98420070b8e4",
+"line/p1": "75f66715ccfa",
+"line/p10": "5444e7f76c53",
+"line/p2": "4b351c0dba6a",
+"line/p3": "30f7c8df7abb",
+"line/p4": "394f2f0ce30f",
+"line/p5": "357deaf43174",
+"line/p6": "54fa3bd06635",
+"line/p7": "2a0a39293951",
+"line/p8": "79133a3061e3",
+"line/p9": "0b64b13abee3",
+"line/parent": "25f8d0d281d6",
+"line/r1": "ee6d657bea58",
+"line/r2": "ff875cf266dd",
+"line/r3": "864bc6e81cfe",
+"line/r4": "87fae0915831",
+"line/r5": "24990bcfd904",
+"line/rescue": "625ddd23d98b",
+"line/sleepy": "fbcd4070b802",
+"line/tap_me": "88cd6933d6ee",
+"line/trace_intro": "e1582d2bf899",
+"line/welcome": "b7152fc9739d",
+"name/3131": "ec9436deb9c9",
+"name/3134": "936894fe4764",
+"name/3137": "1fc73be14f13",
+"name/3139": "553fc64efabe",
+"name/3141": "ece31c444d16",
+"name/3142": "499afd99c933",
+"name/3145": "9971a1e72cbe",
+"name/3147": "cef6c3b69ce9",
+"name/3148": "0c18ed63d5b7",
+"name/314a": "503d51416b7c",
+"name/314b": "167dfd1b386b",
+"name/314c": "09aab6250345",
+"name/314d": "2f5743e0dcab",
+"name/314e": "661212eb5100",
+"name/314f": "6ac61573906a",
+"name/3150": "74d106e51f40",
+"name/3153": "3ec456166dac",
+"name/3154": "5ec5f08add43",
+"name/3157": "3a9a84d76552",
+"name/315c": "cb616cd62dda",
+"name/3161": "5b731571079d",
+"name/3163": "a214685181ae",
+"sfx/boss_hit": "af3e84585628",
+"sfx/boss_win": "c5e5623ea886",
+"sfx/chest": "c801ce60a2d4",
+"sfx/correct": "cca599109984",
+"sfx/door": "70281c31c0d2",
+"sfx/evolve": "b6bf3ba97cb7",
+"sfx/flip": "88debe3fdb2d",
+"sfx/golden": "4b642a7e70a3",
+"sfx/hatch": "9078819bc82e",
+"sfx/merge": "d24d24a01b71",
+"sfx/pop": "40aced327eb0",
+"sfx/star": "c1687ba331ab",
+"sfx/tap": "b7d2251ae44f",
+"sfx/whoosh": "ba5c8fe8dbc3",
+"sfx/wrong": "cd6492695ab6",
+"syl/ac00": "fa58912ab766",
+"syl/ac10": "7c53860b3493",
+"syl/ac1c": "ca004118fcd7",
+"syl/ac70": "fd5d5f7ce08a",
+"syl/ac8c": "c70f6b6ab1fb",
+"syl/ace0": "48bbc04c7408",
+"syl/acf0": "8266f3bd2875",
+"syl/acf5": "52ac1907bbcf",
+"syl/acfc": "bc81418925d8",
+"syl/ad6c": "1a0b89775bca",
+"syl/adf8": "a43e3101e8f5",
+"syl/ae30": "3b8ffc0a8db7",
+"syl/b07c": "7d31e93f37d3",
+"syl/b098": "aaa4b32fdd6f",
+"syl/b0b4": "b9f4837de721",
+"syl/b108": "450ae5da3f16",
+"syl/b124": "c1f0ec530faa",
+"syl/b178": "2d103224bd84",
+"syl/b204": "6b457aec8388",
+"syl/b208": "cc820b1a3dfe",
+"syl/b290": "6dffedd61824",
+"syl/b2c8": "8b1f291d239d",
+"syl/b2e4": "ca38ee8823ff",
+"syl/b2ec": "061e0987fe56",
+"syl/b300": "4deaba23e142",
+"syl/b354": "e37324fa6041",
+"syl/b370": "6871308b1553",
+"syl/b3c4": "1fb595e367e8",
+"syl/b450": "8612eee14758",
+"syl/b4dc": "937dd08c2365",
+"syl/b514": "bbf7c48ecdf4",
+"syl/b538": "8b3e63eb86ee",
+"syl/b77c": "d1faa81cdf90",
+"syl/b798": "d11bcaefb799",
+"syl/b7ec": "433ac0d1fa7e",
+"syl/b808": "6f54487e8316",
+"syl/b85c": "21c8cb309eae",
+"syl/b8e8": "aa412d7ebd55",
+"syl/b974": "390bc4523656",
+"syl/b9ac": "eeddb0aea8fd",
+"syl/b9c8": "ddec4a0410b1",
+"syl/b9e4": "0b274fe5dcfe",
+"syl/ba38": "273162c8ea3d",
+"syl/ba54": "8751cb3bc443",
+"syl/baa8": "9467c2e3fd34",
+"syl/baac": "cba84526d32e",
+"syl/bb34": "4b4af9f03b78",
+"syl/bb38": "64c564d27a89",
+"syl/bb3c": "fca231053c39",
+"syl/bbc0": "b87f8cefabb7",
+"syl/bbf8": "339d4b91c817",
+"syl/bc14": "8bac179192b7",
+"syl/bc15": "4df35012e8f2",
+"syl/bc1c": "ee62296eac51",
+"syl/bc24": "2e7ef4bb0212",
+"syl/bc30": "c5de4933f2a9",
+"syl/bc84": "d7461976c188",
+"syl/bca0": "0ffc18a45412",
+"syl/bcc4": "9d0f34d2d3ff",
+"syl/bcf4": "41c7b2732e09",
+"syl/bd80": "3bdc6c88a11e",
+"syl/bd81": "5059488f4089",
+"syl/bd88": "ea39d009b627",
+"syl/be0c": "60d9e7140dff",
+"syl/be44": "c4d2161b2d82",
+"syl/c0ac": "fe17d554ab5e",
+"syl/c0b0": "686b05c627ba",
+"syl/c0c8": "d7c58581d2b7",
+"syl/c11c": "d76dc7c2ea4a",
+"syl/c138": "e56f5764295a",
+"syl/c18c": "f5d4b9ad1d62",
+"syl/c190": "63b3edd9e5dc",
+"syl/c218": "44f218d31468",
+"syl/c2a4": "7dc62bb2a091",
+"syl/c2dc": "b28a86429705",
+"syl/c544": "6ac61573906a",
+"syl/c560": "74d106e51f40",
+"syl/c5b4": "3ec456166dac",
+"syl/c5d0": "5ec5f08add43",
+"syl/c624": "3a9a84d76552",
+"syl/c6b0": "cb616cd62dda",
+"syl/c720": "6cf6a1d5efaf",
+"syl/c73c": "5b731571079d",
+"syl/c774": "a214685181ae",
+"syl/c790": "408e10b0ff56",
+"syl/c7ac": "b62437a1ede9",
+"syl/c800": "2e248a96542f",
+"syl/c81c": "ebbb730839e2",
+"syl/c870": "94eac54f5eb7",
+"syl/c8fc": "d47c9fc96ded",
+"syl/c988": "a90217b0c0a0",
+"syl/c9c0": "a457eaee8108",
+"syl/c9d1": "b3728cacc465",
+"syl/cc28": "f289adcb9e36",
+"syl/cc44": "98b1c0e5c3ee",
+"syl/cc98": "da7a292974b7",
+"syl/ccb4": "0e468cf4c738",
+"syl/cd08": "27eaa207308e",
+"syl/cd94": "97e5684bd4ba",
+"syl/ce20": "6d4874485616",
+"syl/ce58": "1c1983645337",
+"syl/ce74": "d88ec6cf6642",
+"syl/ce90": "1f244d8f10b5",
+"syl/cee4": "995d02cec41d",
+"syl/cf00": "ea3fc3951627",
+"syl/cf54": "5bdf7aceb3f1",
+"syl/cfe0": "a84350cad51c",
+"syl/d06c": "e8044871e44e",
+"syl/d0a4": "0bd01992a495",
+"syl/d0c0": "669c947eaa1d",
+"syl/d0dc": "5d0a9a874436",
+"syl/d130": "02d6029c6ec1",
+"syl/d14c": "080d069f5b96",
+"syl/d1a0": "52795dcdbc37",
+"syl/d22c": "f6f5501aa9b6",
+"syl/d2b8": "3ba389f62175",
+"syl/d2f0": "3985d18b602d",
+"syl/d30c": "43b4146d1510",
+"syl/d328": "1b2bb80a7933",
+"syl/d37c": "d401ef37593d",
+"syl/d398": "3f8ec64e85d0",
+"syl/d3ec": "e7365109ea07",
+"syl/d478": "5ccfff7d83cc",
+"syl/d504": "3fe4a6f25c99",
+"syl/d53c": "8821ee21ebf0",
+"syl/d558": "0ffb5e696fb0",
+"syl/d574": "3d653f8f73c7",
+"syl/d5c8": "14e09255c63b",
+"syl/d5e4": "56b725893ffb",
+"syl/d638": "f4616c0e9df6",
+"syl/d6c4": "7cc95c84d3ac",
+"syl/d750": "1d8101abef60",
+"syl/d788": "0948a243ad9b",
+"word/agi": "bda5d2b1822b",
+"word/bae": "c5de4933f2a9",
+"word/baji": "c65dff06b1ec",
+"word/bal": "ee62296eac51",
+"word/bam": "2e7ef4bb0212",
+"word/banana": "bf731d138c46",
+"word/bulgasari": "c00a29fcb39e",
+"word/byeol": "9d0f34d2d3ff",
+"word/cheese": "aaadaf0435ec",
+"word/dal": "061e0987fe56",
+"word/dotori": "b10a3ad0fc60",
+"word/gaji": "db0cc60c4e8b",
+"word/gam": "7c53860b3493",
+"word/ge": "c70f6b6ab1fb",
+"word/geobugi": "3b05ec632a6a",
+"word/goguma": "baf2a72da468",
+"word/gom": "8266f3bd2875",
+"word/gong": "52ac1907bbcf",
+"word/gorae": "b8d54ac5370a",
+"word/hama": "f59d36e4a3ed",
+"word/jadu": "fd26d5b7512d",
+"word/jip": "b3728cacc465",
+"word/jogae": "aab3ebcfff0c",
+"word/juice": "a692a0557614",
+"word/kokiri": "42e4eeeabaa2",
+"word/lemon": "02a077ada468",
+"word/moja": "533062b6ad05",
+"word/mulgogi": "35f16118bc6b",
+"word/mun": "64c564d27a89",
+"word/nabi": "a22d0feff653",
+"word/namu": "2c98a3959b6b",
+"word/nun": "cc820b1a3dfe",
+"word/oi": "9ce7505c30c0",
+"word/ori": "4178c92f456a",
+"word/pado": "d73c90208860",
+"word/piano": "66b315dc03d1",
+"word/podo": "dadfffe659c7",
+"word/sagwa": "75e62e22ff76",
+"word/saja": "74a767cabce4",
+"word/san": "686b05c627ba",
+"word/so": "f5d4b9ad1d62",
+"word/son": "63b3edd9e5dc",
+"word/subak": "ad7b7ea248ad",
+"word/tokki": "a889f0c85b8e",
+"word/tomato": "1fae6b3b274c",
+"word/ttalgi": "1ee79a30bb10",
+"word/usan": "1dbedf320ed4",
+"word/uyu": "ee1801aa0a94"
+}

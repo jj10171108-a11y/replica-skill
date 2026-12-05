@@ -1,0 +1,259 @@
+// 화면 흐름: 타이틀 → 지도 → (새 글자 소개 → 문 3번 → 보스 → 상자 → 결과) → 지도
+import { el, img, tap, sleep, rand, pick, shuffle, center, burst, today } from './util.js';
+import * as St from './state.js';
+import { C, island } from './data.js';
+import { say, sfx, unlock, stopVoice } from './audio.js';
+import { setScreen, hud, mascot, roundBtn, fairy, toast, overlay, react, award, MASCOT_IMG } from './ui.js';
+import * as Se from './session.js';
+import * as R from './rewards.js';
+import * as balloon from './games/balloon.js';
+import * as merge from './games/merge.js';
+import * as trace from './games/trace.js';
+import * as cook from './games/cook.js';
+import * as match from './games/match.js';
+import * as boss from './games/boss.js';
+import { openParent } from './parent.js';
+
+const GAMES = { balloon, merge, trace, cook, match };
+const UNLOCK_AT = { balloon: 0, merge: 0, trace: 0, cook: 2, match: 3 };   // 회차마다 한 게임씩 해금(docs/03)
+const bgScreen = (name, cls = '') => { const s = setScreen(cls); s.append(img(`bg/${name}.jpg`, 'bg')); return s; };
+
+// ── 타이틀 ────────────────────────────────────────────
+export function title() {
+  const s = bgScreen('title', 'title');
+  s.append(img('ui/logo.webp', 'title-logo'));
+  const m = mascot('idle', 'title-mascot bob'); s.append(m);
+  tap(m, () => { sfx('tap'); react(m, 'cheer'); });
+  const play = el('div', 'bigplay', { style: { left: '550px', top: '470px' } }, [img('ui/btn_play.webp')]);
+  tap(play, async () => { unlock(); sfx('tap'); const S = St.get(); if (!S.helloDone) { S.helloDone = true; St.save(); await say('line', 'hello_first'); } home(true); });
+  s.append(play);
+  roundBtn(s, 'btn_gear', 1150, 600, () => openParent(), { small: true });
+}
+
+// ── 지도(홈) ──────────────────────────────────────────
+const PINS = [[.17, .36], [.43, .2], [.81, .24], [.35, .62], [.73, .68]];
+let welcomed = false;
+export async function home(first = false) {
+  const S = St.get(); const s = bgScreen('map', 'home');
+  const h = hud(s);
+  // 일주일 별빛 달력(빠져도 벌 없음)
+  const cal = el('div', 'abs', { style: { left: '28px', top: '96px', display: 'flex', gap: '6px', background: '#fff8', padding: '6px 12px', borderRadius: '22px' } });
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; cal.append(img(S.calendar[k] ? 'ui/star.webp' : 'ui/star_empty.webp', '', { style: 'width:34px' })); }
+  s.append(cal);
+  const cur = Math.min(S.unlocked, 5);
+  C.islands.forEach((isl, i) => {
+    const locked = isl.id > S.unlocked; const done = S.islandSessions[isl.id] || 0;
+    const pin = el('div', `island-pin ${locked ? 'locked' : ''} ${isl.id === cur ? 'current' : ''}`, { style: { left: PINS[i][0] * 1280 + 'px', top: PINS[i][1] * 720 + 'px' } });
+    pin.append(el('div', 'ring'), el('div', 'nm', { text: isl.name }), el('div', 'pin-hit'));
+    const dots = el('div', 'dots'); for (let k = 0; k < St.SESSIONS_PER_ISLAND; k++) dots.append(el('i', k < done ? 'on' : '')); pin.append(dots);
+    if (locked) pin.append(img('ui/gem.webp', 'lock', { style: 'filter:grayscale(1)' }));
+    tap(pin, () => { if (locked) { sfx('wrong'); pin.classList.remove('shake'); void pin.offsetWidth; pin.classList.add('shake'); return; } sfx('tap'); adventure(isl.id); });
+    s.append(pin);
+  });
+  const m = mascot('idle', 'corner-mascot bob'); m.style.width = '190px'; s.append(m); tap(m, () => { sfx('tap'); room(); });
+  roundBtn(s, 'album', 1150, 600, () => album(), { small: false });
+  roundBtn(s, 'btn_gear', 1150, 24, () => openParent(), { small: true });
+  roundBtn(s, 'btn_back', 24, 600, () => title(), { small: true }).style.left = '230px';
+  if (S.giftDay !== today()) {
+    const g = roundBtn(s, 'gift', 1020, 610, () => dailyGift(g), { small: true }); g.classList.add('bob');
+  }
+  if (St.limitReached()) return sleepy(s);
+  if (!welcomed || first) { welcomed = true; if (S.sessions > 0) say('line', 'welcome'); }
+}
+
+function sleepy(s) {
+  const o = overlay(el('div', '', {}, [mascot('sleep', '', ), el('div', 'bubble', { text: '잘 자! 내일 또 만나!', style: { position: 'static', marginTop: '10px' } })]));
+  o.firstChild.firstChild.style.width = '380px'; o.firstChild.style.textAlign = 'center'; say('line', 'sleepy');
+  const g = el('div', 'abs', { style: { left: '24px', bottom: '24px' } }); roundBtn(o, 'btn_gear', 1150, 600, () => openParent(), { small: true });
+}
+
+async function dailyGift(btn) {
+  const S = St.get(); S.giftDay = today(); S.calendar[today()] = true; St.save(); btn.remove(); sfx('chest');
+  const r = R.rollOne(S); R.claim(S, r); S.stars += 10; St.save();
+  await showReward(r, '오늘의 선물!'); home();
+}
+
+// ── 앨범 / 방 ────────────────────────────────────────
+export function album() {
+  const S = St.get(); const s = bgScreen('island1', 'album'); s.append(el('div', 'abs', { style: { inset: 0, background: '#fff9' } }));
+  roundBtn(s, 'btn_back', 24, 20, () => home(), { small: true });
+  const own = Object.keys(S.stickers).length, total = C.words.length + 1;
+  s.append(el('div', 'bubble', { style: { left: '50%', top: '22px', transform: 'translateX(-50%)' }, text: `스티커북  ${own} / ${total}` }));
+  const grid = el('div', 'abs', { style: { left: '60px', right: '60px', top: '120px', bottom: '24px', overflowY: 'auto', display: 'grid', gridTemplateColumns: 'repeat(8,1fr)', gap: '14px', padding: '10px', alignContent: 'start' } });
+  const all = [...C.words.map((w) => ({ id: w.img, name: w.w })), { id: R.GOLDEN, name: '황금 별콩이' }];
+  for (const it of all) {
+    const has = S.stickers[it.id];
+    const src = it.id === R.GOLDEN ? 'chars/evo4_captain.webp' : `words/${it.id}.webp`;
+    const c = el('div', 'card', { style: { position: 'relative', width: 'auto', height: '150px', fontSize: '28px', borderWidth: '5px', borderRadius: '22px' } }, [
+      img(src, '', { style: `width:92px;height:92px;${has ? '' : 'filter:brightness(0);opacity:.18'}` }), el('div', '', { text: has ? it.name : '?', style: { fontSize: '30px', marginTop: '4px' } })]);
+    if (it.id === R.GOLDEN && has) c.style.background = 'linear-gradient(#fff3b0,#ffd84d)';
+    if (has) tap(c, () => { sfx('tap'); if (it.id !== R.GOLDEN) say('word', it.id, it.name); });
+    grid.append(c);
+  }
+  s.append(grid);
+}
+
+const ANCHOR = { head: { l: 50, t: 4, w: 56 }, eyes: { l: 50, t: 36, w: 58 }, neck: { l: 50, t: 80, w: 40 }, hand: { l: 88, t: 6, w: 38 } };
+export function room() {
+  const S = St.get(); const s = bgScreen('island1', 'room');
+  roundBtn(s, 'btn_back', 24, 20, () => home(), { small: true });
+  const box = el('div', 'abs bob', { style: { left: '50%', top: '70px', width: '380px', transform: 'translateX(-50%)' } });
+  const m = mascot('idle'); m.style.width = '100%'; box.append(m);
+  let layer = null;
+  const wear = (id) => {
+    layer?.remove(); layer = null; S.equipped = id || null; St.save(); if (!id) return;
+    const a = ANCHOR[R.ITEMS[id].slot]; layer = img(`items/${id}.webp`, 'abs', { style: { left: a.l + '%', top: a.t + '%', width: a.w + '%', transform: 'translateX(-50%)' } }); box.append(layer);
+  };
+  s.append(box); if (S.equipped) wear(S.equipped);
+  const tray = el('div', 'abs panel', { style: { left: '60px', right: '60px', bottom: '24px', display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' } });
+  for (const [id, v] of Object.entries(R.ITEMS)) {
+    const has = S.items[id]; const c = el('div', 'card', { style: { position: 'relative', width: '96px', height: '96px', borderWidth: '4px', borderRadius: '20px' } }, [img(`items/${id}.webp`, '', { style: `width:70px;height:70px;object-fit:contain;${has ? '' : 'filter:brightness(0);opacity:.2'}` })]);
+    if (has) tap(c, () => { sfx('tap'); wear(S.equipped === id ? null : id); burst(640, 200, { n: 10 }); });
+    tray.append(c);
+  }
+  s.append(tray);
+  s.append(el('div', 'bubble', { style: { left: '50%', top: '16px', transform: 'translateX(-50%)' }, text: '별콩이 방' }));
+}
+
+// ── 모험 ──────────────────────────────────────────────
+const ctxFor = (n) => ({ island: n, screen: (bg) => { const s = bgScreen(bg || 'island' + n, 'game'); return s; }, toast });
+
+async function adventure(n) {
+  const S = St.get(); const isl = island(n);
+  Se.newSession(n);
+  const t0 = Date.now(); window.__playing = true;
+  try {
+    await intro(n);
+    const ctx = ctxFor(n);
+    for (let core = 0; core < 3; core++) {
+      const unlocked = Object.keys(GAMES).filter((g) => S.sessions >= UNLOCK_AT[g]);
+      const g = await doors(n, core, unlocked);
+      const res = await GAMES[g].run(ctx); Se.sess.games.push(g); S.lastGames = [g, ...S.lastGames].slice(0, 2); St.save();
+    }
+    await boss.run(ctxFor(n));
+    await chest(n);
+    await results(n);
+  } finally { window.__playing = false; St.addPlayTime((Date.now() - t0) / 1000 * 0); St.save(); }
+  home();
+}
+
+// 새 글자 소개 (섬마다 1회)
+async function intro(n) {
+  const S = St.get(); const isl = island(n); const key = 'island' + n;
+  if (S.introduced[key]) return;
+  const s = bgScreen('island' + n, 'intro');
+  await new Promise(async (resolve) => {
+    const next = el('div', 'bigplay', { style: { left: '1040px', top: '500px', width: '150px', height: '150px', display: 'none' } }, [img('ui/btn_play.webp')]);
+    tap(next, () => { S.introduced[key] = true; St.save(); resolve(); }); s.append(next);
+    if (isl.new.length) {
+      s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: `${isl.name}의 새 글자 친구들` }));
+      say('line', 'new_letters');
+      const per = Math.ceil(isl.new.length / 2), fs = [];
+      isl.new.forEach((j, i) => {
+        const L = C.letterMap[j]; const row = Math.floor(i / per), col = i % per;
+        const f = fairy(j, L.kind, { x: 640 - per * 100 + col * 200 + (L.kind === 'vow' ? 30 : 0), y: 170 + row * 240 }); f.style.opacity = 0; f.style.cursor = 'pointer'; f.style.pointerEvents = 'auto';
+        tap(f, async () => { f.classList.remove('wobble'); void f.offsetWidth; f.classList.add('wobble'); const c = center(f); burst(c.x, c.y, { n: 8 }); await say('syl', L.sound, L.id); });
+        s.append(f); fs.push(f);
+      });
+      await sleep(1600);
+      for (const f of fs) { f.style.opacity = 1; f.classList.add('popin'); sfx('pop'); const L = C.letterMap[f.dataset.jamo]; await say('syl', L.sound, L.id); await sleep(250); }
+    } else if (n === 4) {   // 받침 소개: ㄱ + ㅗ + ㅁ = 곰
+      s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: '받침: 글자 아래의 친구' }));
+      const parts = [['ㄱ', 'cons', 300, 140], ['ㅗ', 'vow', 460, 140], ['ㅁ', 'cons', 400, 340]];
+      for (const [j, k, x, y] of parts) { const f = fairy(j, k, { x, y }); f.classList.add('popin'); s.append(f); sfx('pop'); await say('syl', C.letterMap[j].sound, j); await sleep(200); }
+      await sleep(500); sfx('merge'); const w = img('words/gom.webp', 'abs popin', { style: { left: '720px', top: '180px', width: '260px' } }); s.append(w, el('div', 'bubble popin', { style: { left: '760px', top: '460px', fontSize: '90px' }, text: '곰' })); await say('word', 'gom', '곰');
+    } else {
+      s.append(el('div', 'bubble', { style: { left: '50%', top: '24px', transform: 'translateX(-50%)' }, text: '글자를 보고 읽어 봐요' }));
+      const w = img('words/nabi.webp', 'abs popin', { style: { left: '420px', top: '200px', width: '260px' } }); s.append(w, el('div', 'bubble popin', { style: { left: '740px', top: '260px', fontSize: '110px' }, text: '나비' })); await say('word', 'nabi', '나비');
+    }
+    next.style.display = 'block'; next.classList.add('popin');
+  });
+}
+
+// 문 3개 중 하나 고르기 (결정 지점)
+function doors(n, core, unlocked) {
+  const S = St.get(); const s = bgScreen('island' + n, 'doors');
+  const dots = el('div', 'progress-dots'); for (let i = 0; i < 4; i++) dots.append(el('i', i < core ? 'on' : '')); s.append(dots);
+  const last = S.lastGames[0];
+  let opts = unlocked.filter((g) => g !== last); if (opts.length < 3) opts = unlocked;
+  opts = shuffle(opts).slice(0, 3); if (opts.length < 3) opts = shuffle([...opts, ...unlocked]).slice(0, 3);
+  const row = el('div', 'doors');
+  return new Promise((resolve) => {
+    opts.forEach((g, i) => {
+      const isNew = UNLOCK_AT[g] > 0 && S.sessions === UNLOCK_AT[g];
+      const d = el('div', 'door popin', { style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${g}.webp`), isNew ? el('div', 'new', { text: '새로!' }) : null]);
+      tap(d, async () => { sfx('door'); burst(...Object.values(center(d)), { n: 10 }); await sleep(450); resolve(g); }); row.append(d);
+    });
+    s.append(row); const m = mascot('idle', 'corner-mascot bob'); s.append(m); say('line', 'door');
+  });
+}
+
+// 보상 상자: 3개 중 1개 선택
+async function chest(n) {
+  const S = St.get(); const s = bgScreen('island' + n, 'chest'); s.append(el('div', 'abs', { style: { inset: 0, background: '#0005' } }));
+  const rolls = R.rollThree(S); say('line', 'chest_pick'); sfx('whoosh');
+  await new Promise((resolve) => {
+    let picked = false;
+    rolls.forEach((r, i) => {
+      const c = img('items/chest_closed.webp', 'abs bob', { style: { left: 150 + i * 340 + 'px', top: '220px', width: '300px', animationDelay: -i * .5 + 's' } });
+      c.style.pointerEvents = 'auto'; tap(c, async () => {
+        if (picked) return; picked = true; sfx('chest'); c.src = 'assets/items/chest_open.webp'; c.classList.remove('bob'); c.classList.add('popin');
+        const p = center(c); burst(p.x, p.y, { n: 30, spread: 340 });
+        rolls.forEach((o, j) => { if (j !== i) { const o2 = s.children[2 + j]; if (o2) { o2.style.opacity = .5; o2.style.filter = 'grayscale(.6)'; } } });
+        R.claim(S, r); await showReward(r, null, s); resolve();
+      });
+      s.append(c);
+    });
+  });
+}
+
+const rewardSrc = (r) => (r.kind === 'sticker' ? (r.id === R.GOLDEN ? 'chars/evo4_captain.webp' : `words/${r.id}.webp`) : r.kind === 'item' ? `items/${r.id}.webp` : 'ui/gem.webp');
+const rewardName = (r) => (r.kind === 'sticker' ? R.stickerName(r.id) : r.kind === 'item' ? R.ITEMS[r.id].name : '무지개 보석');
+async function showReward(r, title) {
+  const box = el('div', 'panel popin', { style: { textAlign: 'center', minWidth: '520px' } }, [
+    title ? el('div', '', { text: title, style: { fontSize: '40px' } }) : null,
+    img(rewardSrc(r), r.tier === 'legend' ? 'glow' : '', { style: 'width:280px;height:280px;object-fit:contain' }), el('div', '', { text: rewardName(r), style: { fontSize: '64px' } }),
+    r.tier === 'legend' ? el('div', '', { text: '✨ 전설 ✨', style: { fontSize: '36px', color: '#ff8a3d' } }) : r.tier === 'special' ? el('div', '', { text: '특별!', style: { fontSize: '36px', color: '#b79cff' } }) : null]);
+  const o = overlay(box); sfx(r.tier === 'legend' ? 'golden' : 'correct'); burst(640, 300, { n: 30, spread: 400 });
+  say('line', 'new_card').then(() => { if (r.kind === 'sticker' && r.id !== R.GOLDEN) return say('word', r.id, rewardName(r)); });
+  await sleep(600);
+  await new Promise((resolve) => { const ok = el('div', 'bigplay', { style: { position: 'relative', width: '120px', height: '120px', margin: '12px auto 0', animation: 'pulse 1.6s infinite' } }, [img('ui/btn_play.webp')]); tap(ok, resolve); box.append(ok); });
+  o.close();
+}
+
+// 결과: 별 정산, 부화/진화, 섬 진행
+async function results(n) {
+  const S = St.get(); const before = S.stage;
+  S.sessions++; S.islandSessions[n] = (S.islandSessions[n] || 0) + 1; S.calendar[today()] = true;
+  let bonus = 15; S.stars += bonus; Se.sess.stars += bonus;
+  if (S.sessions === 1 && S.stars < St.STAGE_AT[1]) { const top = St.STAGE_AT[1] - S.stars; S.stars += top; Se.sess.stars += top; bonus += top; }   // 첫 회차에 반드시 부화
+  S.stage = St.stageFor(S.stars);
+  let unlockedNew = false;
+  if (S.islandSessions[n] >= St.SESSIONS_PER_ISLAND && S.unlocked === n && n < 5) { S.unlocked = n + 1; unlockedNew = true; }
+  St.save();
+  const s = bgScreen('island' + n, 'results'); s.append(el('div', 'abs', { style: { inset: 0, background: '#0004' } }));
+  const h = hud(s); h.shown = S.stars - Se.sess.stars; h.refresh(false);
+  const m = mascot('idle', 'abs bob'); m.src = `assets/chars/${before === 0 ? 'evo1_egg' : 'pose_cheer'}.webp`; Object.assign(m.style, { left: '470px', top: '140px', width: '340px' }); s.append(m);
+  const panel = el('div', 'bubble popin', { style: { left: '50%', top: '30px', transform: 'translateX(-50%)', fontSize: '60px', display: 'flex', alignItems: 'center', gap: '14px' } }, [img('ui/star.webp', '', { style: 'width:70px' }), el('span', '', { text: `+${Se.sess.stars}` })]);
+  s.append(panel); sfx('star'); await sleep(900); h.refresh(true);
+  s.append(el('div', 'bubble popin', { style: { left: '50%', top: '520px', transform: 'translateX(-50%)', fontSize: '40px' }, text: `맞힌 것 ${Se.sess.right}개  ·  최고 연속 ${Se.sess.bestCombo}` }));
+  await sleep(1800);
+  if (S.stage > before) await evolve(before, S.stage);
+  if (unlockedNew) { toast(`${island(n + 1).name}이 열렸어요!`, 2600); sfx('golden'); await sleep(1800); }
+  const done = el('div', 'bigplay', { style: { left: '560px', top: '560px', width: '140px', height: '140px' } }, [img('ui/btn_play.webp')]); s.append(done);
+  say('line', 'bye');
+  await new Promise((resolve) => tap(done, resolve));
+}
+
+async function evolve(from, to) {
+  const wrap = el('div', 'abs', { style: { inset: 0 } });
+  const o = overlay(wrap); o.style.background = '#fffbe6f0';
+  const old = img(`chars/${MASCOT_IMG[from]}.webp`, 'abs', { style: { left: '440px', top: '130px', width: '400px' } }); wrap.append(old);
+  await sleep(400); old.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.2) rotate(-6deg)' }, { transform: 'scale(.9) rotate(6deg)' }, { transform: 'scale(1.3)', filter: 'brightness(3)' }], { duration: 1600 });
+  sfx(from === 0 ? 'hatch' : 'evolve'); await sleep(1500); old.remove();
+  const nw = img(`chars/${MASCOT_IMG[to]}.webp`, 'abs popin', { style: { left: '440px', top: '130px', width: '400px' } }); wrap.append(nw);
+  burst(640, 330, { n: 44, spread: 520 }); say('line', from === 0 ? 'hatch' : 'evolve'); await sleep(3200);
+  o.close();
+}
+
+export { ctxFor };
