@@ -12,6 +12,9 @@ export const ITEMS = {
   astro: { name: '우주 헬멧', tier: 'special', slot: 'head' },
 };
 export const GOLDEN = 'golden_byeolkong';
+// 보석: 상자를 열 때마다 모이고, 별콩이 방에서 아직 없는 꾸미기 아이템을 살 때 쓴다
+export const GEM_BONUS = { common: 1, rare: 2, special: 3, legend: 5 };
+export const PRICE = { rare: 6, special: 15 };
 
 const tierRoll = (pity) => {
   if (pity >= 5) return 'rare';
@@ -41,7 +44,8 @@ export function rollThree(S) {
 export function claim(S, r) {
   if (r.kind === 'sticker') S.stickers[r.id] = (S.stickers[r.id] || 0) + 1;
   else if (r.kind === 'item') S.items[r.id] = true;
-  else S.gems++;
+  else S.gems = (S.gems || 0) + 3;
+  if (r.kind !== 'gem') S.gems = (S.gems || 0) + (GEM_BONUS[r.tier] || 1);
   S.chestsSinceRare = r.tier === 'common' ? S.chestsSinceRare + 1 : 0;
   St.save();
 }

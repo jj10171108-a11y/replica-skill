@@ -68,7 +68,7 @@ export async function home(first = false) {
   if (cur < 5) { const left = Math.max(0, St.SESSIONS_PER_ISLAND - (S.islandSessions[cur] || 0)); s.append(el('div', 'bubble', { style: { left: '52%', top: '640px', transform: 'translateX(-50%)', fontSize: '28px', whiteSpace: 'nowrap' }, text: left > 0 ? `${island(cur).name} 모험을 ${left}번 더 하면 ${island(cur + 1).name}이 열려요!` : `${island(cur + 1).name}이 열렸어요!` })); }
   const m = mascot('idle', 'corner-mascot bob'); m.style.width = '190px'; s.append(m); tap(m, () => { sfx('tap'); room(); });
   roundBtn(s, 'album', 1150, 600, () => album(), { small: false });
-  roundBtn(s, 'btn_gear', 1150, 24, () => openParent(), { small: true });
+  roundBtn(s, 'btn_gear', 1150, 24, () => openParent(), { small: true }); gemPill(s, 1120, 530);
   roundBtn(s, 'btn_back', 24, 600, () => title(), { small: true }).style.left = '230px';
   if (S.giftDay !== today()) {
     const g = roundBtn(s, 'gift', 1020, 610, () => dailyGift(g), { small: true }); g.classList.add('bob');
@@ -109,6 +109,7 @@ export function album() {
   s.append(grid);
 }
 
+const gemPill = (parent, x, y) => parent.append(el('div', 'abs', { style: { left: x + 'px', top: y + 'px', display: 'flex', alignItems: 'center', gap: '8px', background: '#fffd', padding: '6px 18px 6px 10px', borderRadius: '30px', fontSize: '34px', color: '#5a3b1f', boxShadow: '0 4px 0 #0002' } }, [img('ui/gem.webp', '', { style: 'width:44px;height:44px;object-fit:contain' }), el('span', '', { text: String(St.get().gems || 0) })]));
 const ANCHOR = { head: { l: 50, t: 4, w: 56 }, eyes: { l: 50, t: 36, w: 58 }, neck: { l: 50, t: 80, w: 40 }, hand: { l: 88, t: 6, w: 38 } };
 export function room() {
   const S = St.get(); const s = bgScreen('island1', 'room');
@@ -123,11 +124,14 @@ export function room() {
   s.append(box); if (S.equipped) wear(S.equipped);
   const tray = el('div', 'abs panel', { style: { left: '60px', right: '60px', bottom: '24px', display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' } });
   for (const [id, v] of Object.entries(R.ITEMS)) {
-    const has = S.items[id]; const c = el('div', 'card', { style: { position: 'relative', width: '96px', height: '96px', borderWidth: '4px', borderRadius: '20px' } }, [img(`items/${id}.webp`, '', { style: `width:70px;height:70px;object-fit:contain;${has ? '' : 'filter:brightness(0);opacity:.2'}` })]);
+    const has = S.items[id]; const price = R.PRICE[v.tier] || 6; const can = (S.gems || 0) >= price;
+    const c = el('div', 'card', { style: { position: 'relative', width: '96px', height: '96px', borderWidth: '4px', borderRadius: '20px' } }, [img(`items/${id}.webp`, '', { style: `width:70px;height:70px;object-fit:contain;${has ? '' : 'filter:brightness(0);opacity:.2'}` })]);
+    if (!has) c.append(el('div', '', { style: { position: 'absolute', left: '50%', bottom: '-14px', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: '2px', background: can ? '#ffe27a' : '#eee', borderRadius: '16px', padding: '0 10px', fontSize: '24px', whiteSpace: 'nowrap', border: '3px solid #fff' } }, [img('ui/gem.webp', '', { style: 'width:26px;height:26px' }), el('span', '', { text: String(price) })]));
     if (has) tap(c, () => { sfx('tap'); wear(S.equipped === id ? null : id); burst(640, 200, { n: 10 }); });
+    else tap(c, () => { if (!can) { sfx('wrong'); toast(`보석이 ${price - (S.gems || 0)}개 더 필요해요. 보물상자에서 모아요!`, 2200); return; } S.gems -= price; S.items[id] = true; S.equipped = id; St.save(); sfx('golden'); room(); });
     tray.append(c);
   }
-  s.append(tray);
+  s.append(tray); gemPill(s, 1090, 24);
   s.append(el('div', 'bubble', { style: { left: '50%', top: '16px', transform: 'translateX(-50%)' }, text: '별콩이 방' }));
 }
 
@@ -218,7 +222,7 @@ async function chest(n) {
         if (picked) return; picked = true; sfx('chest'); c.src = 'assets/items/chest_open.webp'; c.classList.remove('bob'); c.classList.add('popin');
         const p = center(c); burst(p.x, p.y, { n: 30, spread: 340 });
         rolls.forEach((o, j) => { if (j !== i) { const o2 = s.children[2 + j]; if (o2) { o2.style.opacity = .5; o2.style.filter = 'grayscale(.6)'; } } });
-        R.claim(S, r); await showReward(r, null, s); resolve();
+        R.claim(S, r); toast(`보석 +${r.kind === 'gem' ? 3 : (R.GEM_BONUS[r.tier] || 1)}`, 1800); await showReward(r, null, s); resolve();
       });
       s.append(c);
     });
