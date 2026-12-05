@@ -28,5 +28,5 @@ addEventListener('unhandledrejection', (e) => St.logError('promise', e.reason));
   await loadContent();
   window.__app = { St, Sc };   // 테스트용
   if (location.hash === '#home') { history.replaceState(null, '', location.pathname + location.search); Sc.home(true); } else title();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/[?&]nosw/.test(location.search)) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__playing) location.reload(); }); navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {}); }
 })();
