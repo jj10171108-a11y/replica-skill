@@ -6,7 +6,7 @@ files = ['./', 'index.html', 'manifest.webmanifest']
 for d in ('assets', 'js', 'css', 'data'):
     for dp, _, fs in os.walk(os.path.join(ROOT, d)):
         for f in sorted(fs):
-            if f.startswith('.'): continue
+            if f.startswith('.') or '/raw' in dp: continue
             files.append(os.path.relpath(os.path.join(dp, f), ROOT))
 files = [f for f in files if not f.endswith('MANIFEST.md')]
 h = hashlib.sha1()
