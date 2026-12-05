@@ -87,7 +87,7 @@ export function genCook(n, used = new Set()) {
   if (!pool.length) return null;
   const w = pick(pool); const sp = sylPool(n).filter((s) => !w.syl.includes(s));
   const extra = shuffle(sp).slice(0, 2);
-  return { word: w, cards: shuffle([...new Set(w.syl), ...extra]) };
+  return { word: w, cards: shuffle([...w.syl, ...extra]) };
 }
 export function genMatch(n, used = new Set(), k = 3) { const wp = wordPool(n); const fresh = wp.filter((w) => !used.has(w.img)); return shuffle(fresh.length >= k ? fresh : wp).slice(0, k); }
 export function genTrace(n, used = new Set()) {

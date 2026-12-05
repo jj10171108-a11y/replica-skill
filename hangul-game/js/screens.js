@@ -16,6 +16,20 @@ import { openParent } from './parent.js';
 
 const GAMES = { balloon, merge, trace, cook, match };
 const UNLOCK_AT = { balloon: 0, merge: 0, trace: 0, cook: 2, match: 3 };   // 회차마다 한 게임씩 해금(docs/03)
+// 모험 중 '집으로' 버튼: 한 번 더 확인(실수 방지), 확인하면 저장 후 지도로
+function homeBtn(s) {
+  const b = roundBtn(s, 'btn_back', 24, 104, () => {
+    const box = el('div', 'panel popin', { style: { textAlign: 'center' } }, [mascot('sleep', '', ), el('div', '', { text: '그만할까요?', style: { fontSize: '48px' } })]);
+    box.firstChild.style.width = '200px';
+    const row = el('div', '', { style: { display: 'flex', gap: '40px', justifyContent: 'center', marginTop: '10px' } });
+    const o = overlay(box);
+    const stay = el('div', 'bigplay', { style: { position: 'relative', width: '130px', height: '130px', animation: 'none' } }, [img('ui/btn_play.webp')]);
+    const leave = el('div', 'rbtn', { style: { position: 'relative', width: '130px', height: '130px' } }, [img('ui/btn_back.webp')]);
+    tap(stay, () => o.close()); tap(leave, () => { St.save(); location.hash = '#home'; location.reload(); });
+    row.append(leave, stay); box.append(row);
+  }, { small: true });
+  b.style.zIndex = 80; return b;
+}
 const bgScreen = (name, cls = '') => { const s = setScreen(cls); s.append(img(`bg/${name}.jpg`, 'bg')); return s; };
 
 // ── 타이틀 ────────────────────────────────────────────
@@ -116,7 +130,7 @@ export function room() {
 }
 
 // ── 모험 ──────────────────────────────────────────────
-const ctxFor = (n) => ({ island: n, screen: (bg) => { const s = bgScreen(bg || 'island' + n, 'game'); return s; }, toast });
+const ctxFor = (n) => ({ island: n, screen: (bg) => { const s = bgScreen(bg || 'island' + n, 'game'); homeBtn(s); return s; }, toast });
 
 async function adventure(n) {
   const S = St.get(); const isl = island(n);
@@ -141,7 +155,7 @@ async function adventure(n) {
 async function intro(n) {
   const S = St.get(); const isl = island(n); const key = 'island' + n;
   if (S.introduced[key]) return;
-  const s = bgScreen('island' + n, 'intro');
+  const s = bgScreen('island' + n, 'intro'); homeBtn(s);
   await new Promise(async (resolve) => {
     const next = el('div', 'bigplay', { style: { left: '1040px', top: '500px', width: '150px', height: '150px', display: 'none' } }, [img('ui/btn_play.webp')]);
     tap(next, () => { S.introduced[key] = true; St.save(); resolve(); }); s.append(next);
@@ -172,7 +186,7 @@ async function intro(n) {
 
 // 문 3개 중 하나 고르기 (결정 지점)
 function doors(n, core, unlocked) {
-  const S = St.get(); const s = bgScreen('island' + n, 'doors');
+  const S = St.get(); const s = bgScreen('island' + n, 'doors-scr'); homeBtn(s);
   const dots = el('div', 'progress-dots'); for (let i = 0; i < 4; i++) dots.append(el('i', i < core ? 'on' : '')); s.append(dots);
   const last = S.lastGames[0];
   let opts = unlocked.filter((g) => g !== last); if (opts.length < 3) opts = unlocked;

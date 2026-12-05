@@ -24,6 +24,6 @@ addEventListener('pagehide', () => St.save());
   St.load();
   await loadContent();
   window.__app = { St, Sc };   // 테스트용
-  title();
+  if (location.hash === '#home') { history.replaceState(null, '', location.pathname + location.search); Sc.home(true); } else title();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
