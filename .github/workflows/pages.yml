@@ -1,0 +1,33 @@
+name: Deploy Hangul game to GitHub Pages
+on:
+  push:
+    branches: [main, claude/korean-learning-game-cceyo2]
+    paths: ['hangul-game/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site (game only, no docs/tools)
+        run: |
+          mkdir _site
+          cp -r hangul-game/index.html hangul-game/manifest.webmanifest hangul-game/sw.js hangul-game/css hangul-game/js hangul-game/data _site/
+          mkdir _site/assets
+          for d in audio bg chars fonts icons items ui words; do cp -r hangul-game/assets/$d _site/assets/; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
