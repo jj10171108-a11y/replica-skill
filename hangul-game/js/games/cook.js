@@ -33,7 +33,7 @@ export async function run(ctx) {
       if (done || busy || c.dataset.used) return; busy = true;
       const syl = c.dataset.syl; say('syl', syl, syl);
       if (syl === w.syl[next]) {
-        c.dataset.used = 1; c.classList.remove('bob'); sfx('pop');
+        c.dataset.used = 1; c.classList.remove('bob', 'glow'); sfx('pop');
         const s = slots[next]; const sp = { x: parseFloat(s.style.left) - 15, y: parseFloat(s.style.top) - 25 };
         c.style.transition = 'left .35s cubic-bezier(.3,1.3,.5,1), top .35s cubic-bezier(.3,1.3,.5,1)'; c.style.left = sp.x + 'px'; c.style.top = sp.y + 'px'; c.style.transform = 'scale(.82)';
         next++; await sleep(450);

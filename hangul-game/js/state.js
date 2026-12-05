@@ -43,3 +43,9 @@ export function addPlayTime(sec) {
 }
 export const playedToday = () => S.playLog[today()] || 0;
 export function limitReached() { return S.settings.limit > 0 && playedToday() >= S.settings.limit * 60; }
+
+// 오류 기록(최근 8개): 아이 기기에서 문제가 났을 때 부모 화면에서 확인
+export function logError(where, e) {
+  try { const S = get(); (S.errors ||= []).push({ t: new Date().toISOString().slice(0, 19), w: where, m: String(e && (e.message || e)).slice(0, 120), s: String((e && e.stack) || '').split('\n')[1]?.trim().slice(0, 100) || '' }); S.errors = S.errors.slice(-8); save(); } catch {}
+  console.error(where, e);
+}

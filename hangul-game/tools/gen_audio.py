@@ -23,11 +23,11 @@ MANIFEST = os.path.join(OUT, '.manifest.json')
 
 VOICES = {
     # 안내·칭찬: 밝고 따뜻한 한국어 보이스
-    'guide': dict(id='QPFsEL6IBxlT15xfiD6C', stability=0.42, similarity=0.8, style=0.5),   # Hana Lee
+    'guide': dict(id='Lb7qkOn5hF8p7qfCDH8q', stability=0.5, similarity=0.8, style=0.4),   # Annie (soft, lovely) — 사용자 선택
     # 글자·낱말 소리: 또렷하고 안정적인 한국어 보이스
-    'clear': dict(id='6sE3IP813x7PbtD2KFRF', stability=0.6, similarity=0.8, style=0.2),    # Jiyu
+    'clear': dict(id='Lb7qkOn5hF8p7qfCDH8q', stability=0.5, similarity=0.8, style=0.3),    # Annie
 }
-MODEL = 'eleven_multilingual_v2'
+MODEL = 'eleven_v3'   # 사용자 청취 선택: v3가 더 자연스러움
 
 
 def curl(args, timeout=90):
@@ -173,12 +173,9 @@ def fold(s):
     return ''.join(out)
 
 
-ALT = [  # 1차 실패 후 시도할 (보이스, 모델) 조합
-    ('6sE3IP813x7PbtD2KFRF', 'eleven_v3'),            # Jiyu v3
-    ('QPFsEL6IBxlT15xfiD6C', 'eleven_v3'),            # Hana Lee v3
-    ('M9gWmENQQETCivh0gUnA', MODEL),                  # SoHyun
-    ('QPFsEL6IBxlT15xfiD6C', MODEL),                  # Hana Lee
-    ('M9gWmENQQETCivh0gUnA', 'eleven_v3'),            # SoHyun v3
+ALT = [  # 1차 실패 후 시도할 (보이스, 모델) 조합 — 목소리는 Annie로 고정(게임 안에서 목소리가 섞이면 어색함)
+    ('Lb7qkOn5hF8p7qfCDH8q', 'eleven_v3'),
+    ('Lb7qkOn5hF8p7qfCDH8q', 'eleven_multilingual_v2'),
 ]
 
 

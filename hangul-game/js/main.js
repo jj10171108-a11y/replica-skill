@@ -5,6 +5,7 @@ import { unlock } from './audio.js';
 import * as Sc from './screens.js';
 const { title } = Sc;
 
+if (/[?&]fast/.test(location.search)) window.__fast = true;
 const stage = document.getElementById('stage');
 function fit() {
   const k = Math.min(innerWidth / 1280, innerHeight / 720);
@@ -19,6 +20,8 @@ document.addEventListener('gesturestart', (e) => e.preventDefault());
 // 플레이 시간: 모험 중에만 1초씩 센다(탭이 보일 때만)
 setInterval(() => { if (window.__playing && !document.hidden) { St.addPlayTime(1); if (Math.random() < .1) St.save(); } }, 1000);
 addEventListener('pagehide', () => St.save());
+addEventListener('error', (e) => St.logError('window', e.error || e.message));
+addEventListener('unhandledrejection', (e) => St.logError('promise', e.reason));
 
 (async () => {
   St.load();

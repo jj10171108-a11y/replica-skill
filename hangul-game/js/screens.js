@@ -136,17 +136,19 @@ async function adventure(n) {
   const S = St.get(); const isl = island(n);
   Se.newSession(n);
   const t0 = Date.now(); window.__playing = true;
+  // 어느 단계에서 오류가 나도 멈추지 않고 다음 단계로 (기록은 부모 화면에서 확인)
+  const safe = async (name, fn) => { try { return await fn(); } catch (e) { St.logError(name, e); return null; } };
   try {
-    await intro(n);
+    await safe('intro', () => intro(n));
     const ctx = ctxFor(n);
     for (let core = 0; core < 3; core++) {
       const unlocked = Object.keys(GAMES).filter((g) => S.sessions >= UNLOCK_AT[g]);
       const g = await doors(n, core, unlocked);
-      const res = await GAMES[g].run(ctx); Se.sess.games.push(g); S.lastGames = [g, ...S.lastGames].slice(0, 2); St.save();
+      await safe('game:' + g, () => GAMES[g].run(ctx)); Se.sess.games.push(g); S.lastGames = [g, ...S.lastGames].slice(0, 2); St.save();
     }
-    await boss.run(ctxFor(n));
-    await chest(n);
-    await results(n);
+    await safe('boss', () => boss.run(ctxFor(n)));
+    await safe('chest', () => chest(n));
+    await safe('results', () => results(n));
   } finally { window.__playing = false; St.addPlayTime((Date.now() - t0) / 1000 * 0); St.save(); }
   home();
 }

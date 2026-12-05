@@ -42,6 +42,7 @@ function dashboard() {
   sel.onchange = () => { S.settings.limit = +sel.value; St.save(); }; lim.append(sel);
   const mk = (label, key) => { const l = el('label', '', { text: label + ' ' }); const c = el('input', '', { type: 'checkbox' }); c.checked = !!S.settings[key]; c.onchange = () => { S.settings[key] = c.checked; St.save(); }; l.append(c); return l; };
   box.append(el('div', 'row', {}, [lim, mk('효과음', 'sfx'), mk('배경음악', 'bgm')]));
+  if (S.errors?.length) box.append(el('p', 'sm', { text: '오류 기록(개발자에게 알려 주세요): ' + S.errors.map((x) => `${x.t} ${x.w} ${x.m} ${x.s}`).join(' / ') }));
   const reset = el('button', 'pg-close danger', { text: '진행 초기화' });
   tap(reset, () => { if (confirm('모든 진행 상황을 지울까요?')) { St.reset(); location.reload(); } });
   const close = el('button', 'pg-close', { text: '닫기' }); tap(close, () => o.close());

@@ -1,6 +1,6 @@
 // 공통 유틸: DOM 생성, 난수, 대기, 파티클
 export const $ = (s, r = document) => r.querySelector(s);
-export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+export const sleep = (ms) => new Promise((r) => setTimeout(r, window.__fast ? ms / 12 : ms));   // ?fast 는 테스트용(10배속)
 export const rand = (a, b) => a + Math.random() * (b - a);
 export const randInt = (a, b) => Math.floor(rand(a, b + 1));
 export const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];

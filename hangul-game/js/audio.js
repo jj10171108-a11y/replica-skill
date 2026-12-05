@@ -57,14 +57,21 @@ export function stopVoice() { try { voiceSrc?.stop(); } catch {} voiceSrc = null
 
 // 음성 재생 → 끝나면 resolve. 배경음악은 음성 동안 낮춘다(덕킹)
 export async function say(kind, key, fallbackText) {
-  if (!ctx) return;
+  if (!ctx || window.__fast) return;
   const u = url[kind](key);
   const buf = await load(u);
   if (!buf) return speakFallback(fallbackText);
   stopVoice();
   const src = ctx.createBufferSource(); src.buffer = buf; src.connect(voiceGain); voiceSrc = src;
   setDuck(1);
-  return new Promise((res) => { src.onended = () => { if (voiceSrc === src) { voiceSrc = null; setDuck(-1); } res(); }; src.start(); });
+  // 음성이 끝날 때까지 기다리되, 오디오가 멈춘 기기에서도 화면이 얼지 않게 길이+1초 뒤에는 무조건 진행
+  if (ctx.state !== 'running') { try { ctx.resume(); } catch {} }
+  return new Promise((res) => {
+    let fin = false;
+    const done = () => { if (fin) return; fin = true; if (voiceSrc === src) { voiceSrc = null; setDuck(-1); } res(); };
+    src.onended = done; setTimeout(done, (buf.duration || 1) * 1000 + 1000);
+    try { src.start(); } catch { done(); }
+  });
 }
 function setDuck(d) {
   duck = Math.max(0, duck + d); if (!bgmGain) return;
