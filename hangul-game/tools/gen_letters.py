@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""글자 이름/소리(assets/audio/name/*.mp3)를 다시 녹음한다.
+
+- 자음: 이름 그대로("기역", "니은", "디귿") — 낱말이라 자연스럽게 읽힌다.
+- 모음: 한 글자만 시키면 한숨처럼 들려서, "아이의 아"처럼 단어 속에서 읽게 하고
+  받아쓰기(STT)의 단어 타임스탬프로 마지막 낱말만 잘라 쓴다.
+- 여러 번 생성해 받아쓰기가 정확히 맞은 것 중 하나를 고른다.
+사용: python3 tools/gen_letters.py [--takes 3]
+"""
+import argparse, json, os, subprocess, tempfile, shutil
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..')
+OUT = os.path.join(ROOT, 'assets', 'audio', 'name')
+VOICE = 'Lb7qkOn5hF8p7qfCDH8q'   # Annie
+CARRIER = {'ㅏ': '아이의 아', 'ㅓ': '어른의 어', 'ㅗ': '오리의 오', 'ㅜ': '우유의 우', 'ㅡ': '으뜸의 으',
+           'ㅣ': '이마의 이', 'ㅐ': '애벌레의 애', 'ㅔ': '에어컨의 에'}
+
+
+def curl(args, t=120):
+    return subprocess.run(['curl', '-s', '-m', str(t)] + args, capture_output=True)
+
+
+def tts(text, seed, dst):
+    body = dict(text=text, model_id='eleven_v3', seed=seed,
+                voice_settings=dict(stability=0.5, similarity_boost=0.8, style=0.3, use_speaker_boost=True))
+    r = curl(['-X', 'POST', f'https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format=mp3_44100_128',
+              '-H', 'Content-Type: application/json', '-d', json.dumps(body, ensure_ascii=False), '-o', dst, '-w', '%{http_code}'])
+    return r.stdout.decode().strip() == '200' and os.path.getsize(dst) > 800
+
+
+def stt(path):
+    r = curl(['-X', 'POST', 'https://api.elevenlabs.io/v1/speech-to-text', '-F', 'model_id=scribe_v1', '-F', 'language_code=kor',
+              '--form-string', 'tag_audio_events=false', '-F', f'file=@{path}'])
+    try:
+        return json.loads(r.stdout)
+    except Exception:
+        return {}
+
+
+def words_of(j):
+    return [w for w in j.get('words', []) if w.get('type') == 'word']
+
+
+def finish(src, dst, start=None, end=None):
+    af = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,loudnorm=I=-17:TP=-2:LRA=9'
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error']
+    if start is not None:
+        cmd += ['-ss', f'{max(0, start - 0.03):.3f}', '-to', f'{end + 0.12:.3f}']
+    cmd += ['-i', src, '-af', af, '-ar', '44100', '-ac', '1', '-b:a', '64k', dst]
+    if start is not None:   # -ss/-to 를 입력 앞에 두면 빨라서 순서 조정
+        cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ss', f'{max(0, start - 0.03):.3f}', '-to', f'{end + 0.12:.3f}',
+               '-af', af, '-ar', '44100', '-ac', '1', '-b:a', '64k', dst]
+    return subprocess.run(cmd, capture_output=True).returncode == 0
+
+
+def one(job):
+    jamo, name, takes = job
+    is_v = jamo in CARRIER
+    text = CARRIER[jamo] if is_v else name
+    best = None
+    with tempfile.TemporaryDirectory() as td:
+        for t in range(takes):
+            raw = f'{td}/r{t}.mp3'
+            if not tts(text, 100 + t * 17, raw):
+                continue
+            j = stt(raw); ws = words_of(j)
+            heard = ''.join(w['text'] for w in ws).replace(' ', '').strip('.,!?')
+            if is_v:
+                if len(ws) >= 2 and ws[-1]['text'].strip('.,!?') == name and heard == text.replace(' ', ''):
+                    s, e = ws[-1]['start'], ws[-1]['end']
+                    if e - s >= 0.12:
+                        best = (raw, s, e, heard); break
+            elif heard == name:
+                best = (raw, None, None, heard); break
+        if not best:
+            return jamo, False, 'no clean take'
+        os.makedirs(OUT, exist_ok=True)
+        dst = os.path.join(OUT, f'{ord(jamo):x}.mp3')
+        tmp = f'{td}/final.mp3'
+        if not finish(best[0], tmp, best[1], best[2]):
+            return jamo, False, 'ffmpeg'
+        shutil.copy(tmp, dst)
+        return jamo, True, (f'{best[1]:.2f}-{best[2]:.2f}' if best[1] is not None else 'whole')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('--takes', type=int, default=3); ap.add_argument('--only', default='')
+    a = ap.parse_args()
+    letters = json.load(open(os.path.join(ROOT, 'data', 'content.json'), encoding='utf-8'))['letters']
+    jobs = [(l['id'], l['name'], a.takes) for l in letters if not a.only or l['id'] in a.only]
+    with ThreadPoolExecutor(3) as ex:
+        for jamo, ok, info in ex.map(one, jobs):
+            print('OK ' if ok else 'ERR', jamo, info)
