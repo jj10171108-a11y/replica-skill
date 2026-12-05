@@ -64,8 +64,16 @@ function speakFallback(text, { pitch = 1.3, rate = .85 } = {}) {
 export function stopVoice() { try { voiceSrc?.stop(); } catch {} voiceSrc = null; try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} }
 
 // 음성 재생 → 끝나면 resolve. 배경음악은 음성 동안 낮춘다(덕킹)
+const waitVisible = () => new Promise((res) => { if (!document.hidden) return res(); const f = () => { if (!document.hidden) { document.removeEventListener('visibilitychange', f); res(); } }; document.addEventListener('visibilitychange', f); });
+// 앱을 내리거나 화면을 끄면 소리를 모두 멈추고, 돌아오면 이어서 재생한다
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { try { stopVoice(); } catch {} try { ctx?.suspend(); } catch {} }
+  else { try { if (ctx && ctx.state === 'suspended') ctx.resume(); } catch {} }
+});
+addEventListener('pagehide', () => { try { stopVoice(); ctx?.suspend(); } catch {} });
 export async function say(kind, key, fallbackText) {
   if (!ctx || window.__fast) return;
+  if (document.hidden) await waitVisible();
   // 글자·음절 소리: 설정이 '기기 음성'이고 기기에 한국어 음성이 있으면 그걸로 읽는다
   if (kind === 'syl' && get().settings.sylVoice === 'device' && deviceOk()) { stopVoice(); return speakFallback(fallbackText || key, { pitch: 1.1, rate: .8 }); }
   const u = url[kind](key);
@@ -89,7 +97,7 @@ function setDuck(d) {
 }
 
 export async function sfx(name, vol = 1) {
-  if (!ctx || !get().settings.sfx) return;
+  if (!ctx || !get().settings.sfx || document.hidden) return;
   const buf = await load(url.sfx(name)); if (!buf) return;
   const src = ctx.createBufferSource(); src.buffer = buf;
   const g = ctx.createGain(); g.gain.value = vol; src.connect(g).connect(sfxGain); src.start();

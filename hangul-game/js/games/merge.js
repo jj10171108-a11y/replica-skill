@@ -50,7 +50,7 @@ export async function run(ctx) {
     const slotPos = (s) => ({ x: parseFloat(s.style.left) - 5 + (s.dataset.k === 'v' ? 20 : 0), y: parseFloat(s.style.top) - 4 });
     const putIn = async (t) => {
       if (busy || done) return; const s = place(t.k); if (filled[t.k]) return;
-      filled[t.k] = t; t.slot = s; sfx('tap'); say('syl', C.letterMap[t.jamo].sound);
+      filled[t.k] = t; t.slot = s; sfx('tap'); say('name', t.jamo);
       moveTo(t, slotPos(s));
       if (names.every((k) => filled[k])) { busy = true; await sleep(450); await combine(); busy = false; }
     };

@@ -117,3 +117,4 @@ img { -webkit-user-drag: none; pointer-events: none; }
 body.portrait #rotate-hint { display: flex; }
 #rotate-hint p { margin: 8px 0 0; }
 #rotate-hint img { width: 180px; }
+.island-pin .cnt { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); font-size: 26px; color: #fff; text-shadow: 0 2px 0 #0006; }

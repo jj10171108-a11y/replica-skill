@@ -60,10 +60,12 @@ export async function home(first = false) {
     const pin = el('div', `island-pin ${locked ? 'locked' : ''} ${isl.id === cur ? 'current' : ''}`, { style: { left: PINS[i][0] * 1280 + 'px', top: PINS[i][1] * 720 + 'px' } });
     pin.append(el('div', 'ring'), el('div', 'nm', { text: isl.name }), el('div', 'pin-hit'));
     const dots = el('div', 'dots'); for (let k = 0; k < St.SESSIONS_PER_ISLAND; k++) dots.append(el('i', k < done ? 'on' : '')); pin.append(dots);
+    if (!locked) pin.append(el('div', 'cnt', { text: `${Math.min(done, St.SESSIONS_PER_ISLAND)}/${St.SESSIONS_PER_ISLAND}` }));
     if (locked) pin.append(img('ui/gem.webp', 'lock', { style: 'filter:grayscale(1)' }));
     tap(pin, () => { if (locked) { sfx('wrong'); pin.classList.remove('shake'); void pin.offsetWidth; pin.classList.add('shake'); return; } sfx('tap'); adventure(isl.id); });
     s.append(pin);
   });
+  if (cur < 5) { const left = Math.max(0, St.SESSIONS_PER_ISLAND - (S.islandSessions[cur] || 0)); s.append(el('div', 'bubble', { style: { left: '52%', top: '640px', transform: 'translateX(-50%)', fontSize: '28px', whiteSpace: 'nowrap' }, text: left > 0 ? `${island(cur).name} 모험을 ${left}번 더 하면 ${island(cur + 1).name}이 열려요!` : `${island(cur + 1).name}이 열렸어요!` })); }
   const m = mascot('idle', 'corner-mascot bob'); m.style.width = '190px'; s.append(m); tap(m, () => { sfx('tap'); room(); });
   roundBtn(s, 'album', 1150, 600, () => album(), { small: false });
   roundBtn(s, 'btn_gear', 1150, 24, () => openParent(), { small: true });
@@ -253,6 +255,7 @@ async function results(n) {
   const panel = el('div', 'bubble popin', { style: { left: '50%', top: '30px', transform: 'translateX(-50%)', fontSize: '60px', display: 'flex', alignItems: 'center', gap: '14px' } }, [img('ui/star.webp', '', { style: 'width:70px' }), el('span', '', { text: `+${Se.sess.stars}` })]);
   s.append(panel); sfx('star'); await sleep(900); h.refresh(true);
   s.append(el('div', 'bubble popin', { style: { left: '50%', top: '520px', transform: 'translateX(-50%)', fontSize: '40px' }, text: `맞힌 것 ${Se.sess.right}개  ·  최고 연속 ${Se.sess.bestCombo}` }));
+  if (n < 5) { const d = Math.min(S.islandSessions[n], St.SESSIONS_PER_ISLAND), left = St.SESSIONS_PER_ISLAND - d; const row = el('div', 'bubble popin', { style: { left: '40px', top: '560px', fontSize: '30px', display: 'flex', gap: '10px', alignItems: 'center' } }, [el('span', '', { text: left > 0 ? `${island(n + 1).name}까지` : `${island(n + 1).name} 열림!` })]); for (let k = 0; k < St.SESSIONS_PER_ISLAND; k++) row.append(img(k < d ? 'ui/star.webp' : 'ui/star_empty.webp', '', { style: 'width:44px' })); s.append(row); }
   await sleep(1800);
   if (S.stage > before) await evolve(before, S.stage);
   if (unlockedNew) { toast(`${island(n + 1).name}이 열렸어요!`, 2600); sfx('golden'); await sleep(1800); }
