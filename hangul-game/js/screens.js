@@ -121,7 +121,7 @@ const gemPill = (parent, x, y) => parent.append(el('div', 'abs', { style: { left
 export function room() {
   const S = St.get(); const s = bgScreen('island1', 'room');
   roundBtn(s, 'btn_back', 24, 20, () => home(), { small: true });
-  const box = el('div', 'abs bob', { style: { left: '50%', top: '60px', width: '300px', transform: 'translateX(-50%)' } });
+  const box = el('div', 'abs bob', { style: { left: '490px', top: '60px', width: '300px' } });
   const m = mascot('idle', '', true); m.style.width = '100%'; box.append(m);
   let layer = null;
   const wear = (id) => {
