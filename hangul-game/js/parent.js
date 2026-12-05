@@ -48,8 +48,10 @@ function dashboard() {
   if (S.errors?.length) box.append(el('p', 'sm', { text: '오류 기록(개발자에게 알려 주세요): ' + S.errors.map((x) => `${x.t} ${x.w} ${x.m} ${x.s}`).join(' / ') }));
   const reset = el('button', 'pg-close danger', { text: '진행 초기화' });
   tap(reset, () => { if (confirm('모든 진행 상황을 지울까요?')) { St.reset(); location.reload(); } });
+  const unlock = el('button', 'pg-close', { text: '테스트: 모든 섬 열기' });
+  tap(unlock, () => { S.unlocked = 5; S.sessions = Math.max(S.sessions || 0, 12); S.stars = Math.max(S.stars || 0, 200); S.stage = St.stageFor(S.stars); for (let i = 1; i <= 5; i++) { S.islandSessions[i] = Math.max(S.islandSessions[i] || 0, 5); } St.save(); location.reload(); });
   const close = el('button', 'pg-close', { text: '닫기' }); tap(close, () => o.close());
-  box.append(el('div', 'row', {}, [reset, close]));
+  box.append(el('div', 'row', {}, [unlock, reset, close]));
   box.append(el('p', 'sm', { text: '모든 데이터는 이 기기에만 저장되며 외부로 전송되지 않습니다.' }));
   const o = overlay(box);
 }
