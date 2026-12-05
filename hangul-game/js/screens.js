@@ -181,7 +181,7 @@ function doors(n, core, unlocked) {
   return new Promise((resolve) => {
     opts.forEach((g, i) => {
       const isNew = UNLOCK_AT[g] > 0 && S.sessions === UNLOCK_AT[g];
-      const d = el('div', 'door popin', { style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${g}.webp`), isNew ? el('div', 'new', { text: '새로!' }) : null]);
+      const d = el('div', 'door popin', { 'data-game': g, style: { animationDelay: i * 120 + 'ms' } }, [img(`ui/door_${g}.webp`), isNew ? el('div', 'new', { text: '새로!' }) : null]);
       tap(d, async () => { sfx('door'); burst(...Object.values(center(d)), { n: 10 }); await sleep(450); resolve(g); }); row.append(d);
     });
     s.append(row); const m = mascot('idle', 'corner-mascot bob'); s.append(m); say('line', 'door');

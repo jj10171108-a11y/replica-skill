@@ -16,7 +16,7 @@ img { -webkit-user-drag: none; pointer-events: none; }
 .abs { position: absolute; }
 .tappable { cursor: pointer; transition: transform .12s; }
 .tappable.pressed { transform: scale(.92); }
-#rotate-hint { display: none; position: absolute; inset: 0; z-index: 2000; background: #8fd3ffee; align-items: center; justify-content: center; flex-direction: column; font-size: 54px; }
+#rotate-hint { display: none; position: fixed; inset: 0; z-index: 2000; background: #8fd3ffee; align-items: center; justify-content: center; flex-direction: column; font-size: 54px; }
 #rotate-hint img { width: 240px; }
 
 /* 공통 버튼/HUD */
@@ -113,3 +113,7 @@ img { -webkit-user-drag: none; pointer-events: none; }
 .shake { animation: shake .4s; }
 .tappable { cursor: pointer; }
 .popin { animation: pop .5s cubic-bezier(.3,1.5,.5,1) both; }
+
+body.portrait #rotate-hint { display: flex; }
+#rotate-hint p { margin: 8px 0 0; }
+#rotate-hint img { width: 180px; }
