@@ -36,6 +36,7 @@ const bgScreen = (name, cls = '') => { const s = setScreen(cls); s.append(img(`b
 export function title() {
   const s = bgScreen('title', 'title');
   s.append(img('ui/logo.webp', 'title-logo'));
+  { const v = el('div', 'abs', { style: { left: '12px', bottom: '8px', fontSize: '18px', color: '#fff', opacity: .7, textShadow: '0 1px 2px #0008' }, text: '' }); s.append(v); try { caches.keys().then((ks) => { v.textContent = '버전 ' + (ks.map((k) => k.replace('byeolkong-', '')).sort().pop() || '-'); }); } catch {} }
   const m = mascot('idle', 'title-mascot bob'); s.append(m);
   tap(m, () => { sfx('tap'); react(m, 'cheer'); });
   const play = el('div', 'bigplay', { style: { left: '550px', top: '470px' } }, [img('ui/btn_play.webp')]);
