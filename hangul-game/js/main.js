@@ -2,7 +2,8 @@
 import * as St from './state.js';
 import { loadContent } from './data.js';
 import { unlock } from './audio.js';
-import { title } from './screens.js';
+import * as Sc from './screens.js';
+const { title } = Sc;
 
 const stage = document.getElementById('stage');
 function fit() {
@@ -22,7 +23,7 @@ addEventListener('pagehide', () => St.save());
 (async () => {
   St.load();
   await loadContent();
-  window.__app = { St };   // 테스트용
+  window.__app = { St, Sc };   // 테스트용
   title();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/[?&]nosw/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

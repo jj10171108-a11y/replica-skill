@@ -97,7 +97,7 @@ const ANCHOR = { head: { l: 50, t: 4, w: 56 }, eyes: { l: 50, t: 36, w: 58 }, ne
 export function room() {
   const S = St.get(); const s = bgScreen('island1', 'room');
   roundBtn(s, 'btn_back', 24, 20, () => home(), { small: true });
-  const box = el('div', 'abs bob', { style: { left: '50%', top: '70px', width: '380px', transform: 'translateX(-50%)' } });
+  const box = el('div', 'abs bob', { style: { left: '50%', top: '60px', width: '300px', transform: 'translateX(-50%)' } });
   const m = mascot('idle'); m.style.width = '100%'; box.append(m);
   let layer = null;
   const wear = (id) => {
