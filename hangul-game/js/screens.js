@@ -3,7 +3,7 @@ import { el, img, tap, sleep, rand, pick, shuffle, center, burst, today } from '
 import * as St from './state.js';
 import { C, island } from './data.js';
 import { say, sfx, unlock, stopVoice } from './audio.js';
-import { setScreen, hud, mascot, roundBtn, fairy, toast, overlay, react, award, MASCOT_IMG } from './ui.js';
+import { setScreen, anchorOf, hud, mascot, roundBtn, fairy, toast, overlay, react, award, MASCOT_IMG } from './ui.js';
 import * as Se from './session.js';
 import * as R from './rewards.js';
 import * as balloon from './games/balloon.js';
@@ -118,16 +118,15 @@ export function album() {
 }
 
 const gemPill = (parent, x, y) => parent.append(el('div', 'abs', { style: { left: x + 'px', top: y + 'px', display: 'flex', alignItems: 'center', gap: '8px', background: '#fffd', padding: '6px 18px 6px 10px', borderRadius: '30px', fontSize: '34px', color: '#5a3b1f', boxShadow: '0 4px 0 #0002' } }, [img('ui/gem.webp', '', { style: 'width:44px;height:44px;object-fit:contain' }), el('span', '', { text: String(St.get().gems || 0) })]));
-const ANCHOR = { head: { l: 50, t: 4, w: 56 }, eyes: { l: 50, t: 36, w: 58 }, neck: { l: 50, t: 80, w: 40 }, hand: { l: 88, t: 6, w: 38 } };
 export function room() {
   const S = St.get(); const s = bgScreen('island1', 'room');
   roundBtn(s, 'btn_back', 24, 20, () => home(), { small: true });
   const box = el('div', 'abs bob', { style: { left: '50%', top: '60px', width: '300px', transform: 'translateX(-50%)' } });
-  const m = mascot('idle'); m.style.width = '100%'; box.append(m);
+  const m = mascot('idle', '', true); m.style.width = '100%'; box.append(m);
   let layer = null;
   const wear = (id) => {
     layer?.remove(); layer = null; S.equipped = id || null; St.save(); if (!id) return;
-    const a = ANCHOR[R.ITEMS[id].slot]; layer = img(`items/${id}.webp`, 'abs', { style: { left: a.l + '%', top: a.t + '%', width: a.w + '%', transform: 'translateX(-50%)' } }); box.append(layer);
+    const a = anchorOf(id, R.ITEMS[id].slot); layer = img(`items/${id}.webp`, 'abs', { style: { left: a.l + '%', top: a.t + '%', width: a.w + '%', transform: 'translateX(-50%)' } }); box.append(layer);
   };
   s.append(box); if (S.equipped) wear(S.equipped);
   const tray = el('div', 'abs panel', { style: { left: '60px', right: '60px', bottom: '24px', display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' } });

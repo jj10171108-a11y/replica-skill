@@ -1,6 +1,7 @@
 // 공통 UI: 화면 전환, HUD, 별콩이, 요정, 토스트, 오버레이
 import { el, img, tap, sleep, center, burst, flyStar } from './util.js';
 import * as St from './state.js';
+import * as R from './rewards.js';
 import { sfx, say } from './audio.js';
 
 export const screenHost = () => document.getElementById('screen');
@@ -15,10 +16,25 @@ export function setScreen(cls = '') {
 }
 
 export const MASCOT_IMG = ['evo1_egg', 'byeolkong', 'evo3_kid', 'evo4_captain'];
-export function mascot(pose = 'idle', cls = '') {
+export function mascot(pose = 'idle', cls = '', noEquip = false) {
   const st = St.get().stage;
   const name = pose === 'idle' ? MASCOT_IMG[st] : st === 0 ? 'evo1_egg' : { cheer: 'pose_cheer', think: 'pose_think', sleep: 'pose_sleep' }[pose] || MASCOT_IMG[st];
-  return img(`chars/${name}.webp`, cls);
+  const node = img(`chars/${name}.webp`, cls);
+  if (!noEquip) { const go = () => requestAnimationFrame(() => attachEquip(node)); if (node.complete && node.naturalWidth) go(); else node.addEventListener('load', go, { once: true }); }
+  return node;
+}
+// 별콩이 방에서 입힌 꾸미기 아이템을 어디서든 별콩이에게 보여 준다
+export const ANCHOR = { head: { l: 50, t: 4, w: 56 }, eyes: { l: 50, t: 36, w: 58 }, neck: { l: 50, t: 80, w: 40 }, hand: { l: 88, t: 6, w: 38 } };
+export const ITEM_ANCHOR = { astro: { l: 50, t: 4, w: 86 } };   // 우주 헬멧은 머리 전체를 감싼다
+export function anchorOf(id, slot) { return ITEM_ANCHOR[id] || ANCHOR[slot]; }
+function attachEquip(node) {
+  const S = St.get(); const id = S.equipped; const par = node.parentElement;
+  if (!id || !par || S.stage === 0 || !R.ITEMS[id]) return;
+  const a = anchorOf(id, R.ITEMS[id].slot); const w = node.offsetWidth, h = node.offsetHeight;
+  if (!w) return;
+  const o = img(`items/${id}.webp`, node.className.includes('bob') ? 'abs bob' : 'abs', { style: { left: node.offsetLeft + w * a.l / 100 - w * a.w / 200 + 'px', top: node.offsetTop + h * a.t / 100 + 'px', width: w * a.w / 100 + 'px', pointerEvents: 'none', zIndex: (+getComputedStyle(node).zIndex || 0) + 1 } });
+  o.style.animationDelay = getComputedStyle(node).animationDelay;
+  node.after(o);
 }
 // 별콩이 표정 잠깐 바꾸기 (알 단계는 흔들기만)
 export async function react(node, pose, ms = 1100) {
