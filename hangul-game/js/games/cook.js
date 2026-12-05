@@ -28,7 +28,7 @@ export async function run(ctx) {
       const x = 640 - q.cards.length * 100 + i * 200 - 40;
       const c = el('div', 'card bob', { style: { left: x + 'px', top: '470px', width: '170px', height: '200px', fontSize: '100px', animationDelay: -rand(0, 2) + 's' }, text: syl }); c.dataset.syl = syl; layer.append(c); return c;
     });
-    let next = 0, wrongs = 0, done = false, busy = false;
+    let next = 0, wrongs = 0, done = false, fin = false, busy = false;
     for (const c of cards) tap(c, async () => {
       if (done || busy || c.dataset.used) return; busy = true;
       const syl = c.dataset.syl; say('syl', syl, syl);
@@ -42,7 +42,7 @@ export async function run(ctx) {
           const ans = el('div', 'bubble popin', { style: { left: '300px', top: '420px', fontSize: '80px', transform: 'translateX(-20%)' }, text: w.w }); layer.append(ans);
           if (wrongs === 0) { right++; Se.recordStat([], true); }
           await Se.correct(pc, { hudApi: h, mascotEl: m, firstTry: false });
-          await say('word', w.img, w.w); cust.src = 'assets/chars/pose_cheer.webp'; await sleep(900);
+          await say('word', w.img, w.w); cust.src = 'assets/chars/pose_cheer.webp'; await sleep(900); fin = true;
         }
       } else {
         wrongs++; Se.wrong({ mascotEl: m, firstTry: false }); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
@@ -51,7 +51,7 @@ export async function run(ctx) {
       busy = false;
     });
     await sleep(500); say('word', w.img, w.w);
-    await new Promise((res) => { const iv = setInterval(() => { if (done) { clearInterval(iv); res(); } }, 150); });
+    await new Promise((res) => { const iv = setInterval(() => { if (fin) { clearInterval(iv); res(); } }, 150); });
     layer.remove();
   }
   return { right, rounds: ROUNDS };

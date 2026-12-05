@@ -34,7 +34,7 @@ export async function run(ctx) {
     };
     drawGuide();
     const trail = []; const paint = (x, y) => { g.save(); g.fillStyle = '#ffd84d'; g.shadowColor = '#ffb300'; g.shadowBlur = 14; g.beginPath(); g.arc(x, y, 17, 0, 7); g.fill(); g.restore(); };
-    let drawing = false, done = false, lastHint = Date.now(), idleHint = null;
+    let drawing = false, done = false, fin = false, lastHint = Date.now(), idleHint = null;
     const progress = () => pts.filter((p) => p.on).length / pts.length;
     const pos = (e) => { const b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * CW, y: (e.clientY - b.top) / b.height * CH }; };
     const hand = img('ui/hand.webp', 'abs', { style: { width: '110px', left: '0', top: '0', display: 'none', zIndex: 20 } }); layer.append(hand);
@@ -48,12 +48,12 @@ export async function run(ctx) {
       drawGuide(1); sfx('merge'); const c = center(cv); burst(c.x, c.y, { n: 28, spread: 340 });
       right++; Se.recordStat(q.stat, true);
       await Se.correct(c, { hudApi: h, mascotEl: m, firstTry: false });
-      await play(); await sleep(700);
+      await play(); await sleep(700); fin = true;
     };
     cv.addEventListener('pointerup', () => { drawing = false; finish(); }); cv.addEventListener('pointercancel', () => { drawing = false; });
     cv.addEventListener('pointermove', () => { if (drawing) finish(); });
     play();
-    await new Promise((res) => { const iv = setInterval(() => { if (done) { clearInterval(iv); res(); } }, 150); });
+    await new Promise((res) => { const iv = setInterval(() => { if (fin) { clearInterval(iv); res(); } }, 150); });
     layer.remove();
   }
   return { right, rounds: ROUNDS };

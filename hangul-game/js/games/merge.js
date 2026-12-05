@@ -44,7 +44,7 @@ export async function run(ctx) {
       layer.append(el('div', 'abs', { style: { left: gx + 'px', top: '412px', width: perW - 20 + 'px', textAlign: 'center', fontSize: '30px', color: '#fff', textShadow: '0 2px 0 #0003' }, text: { c: '자음', v: '모음', t: '받침' }[g.k] }));
       gi++;
     }
-    const filled = {}; let wrongs = 0, busy = false, done = false;
+    const filled = {}; let wrongs = 0, busy = false, done = false, fin = false;
 
     const moveTo = (t, pos, ms = 260) => { t.f.classList.remove('bob'); t.f.style.transition = `left ${ms}ms cubic-bezier(.3,1.3,.5,1), top ${ms}ms cubic-bezier(.3,1.3,.5,1)`; t.f.style.left = pos.x + 'px'; t.f.style.top = pos.y + 'px'; };
     const slotPos = (s) => ({ x: parseFloat(s.style.left) - 5 + (s.dataset.k === 'v' ? 20 : 0), y: parseFloat(s.style.top) - 4 });
@@ -64,7 +64,7 @@ export async function run(ctx) {
         done = true; right += wrongs === 0 ? 1 : 0;
         if (wrongs === 0) Se.recordStat([['L', q.c], ['L', q.v]], true);
         await Se.correct(c, { hudApi: h, mascotEl: m, firstTry: false, praise: true });
-        await say('syl', syl, syl); await sleep(500);
+        await say('syl', syl, syl); await sleep(500); fin = true;
       } else {
         wrongs++; Se.wrong({ stat: [['L', q.c], ['L', q.v]], mascotEl: m, firstTry: wrongs === 1 });
         if (hasSyl(syl)) await say('syl', syl, syl);   // 틀려도 '다른 글자가 만들어졌어!' — 실제 소리를 들려준다
@@ -89,7 +89,7 @@ export async function run(ctx) {
       });
     }
     await say('syl', q.syl, q.syl);
-    await new Promise((res) => { const iv = setInterval(() => { if (done) { clearInterval(iv); res(); } }, 150); });
+    await new Promise((res) => { const iv = setInterval(() => { if (fin) { clearInterval(iv); res(); } }, 150); });
     layer.remove();
   }
   return { right, rounds: ROUNDS };
