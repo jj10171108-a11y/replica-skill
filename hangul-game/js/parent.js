@@ -41,10 +41,7 @@ function dashboard() {
   for (const m of [10, 15, 20, 30, 0]) { const op = el('option', '', { value: m, text: m ? m + '분' : '제한 없음' }); op.selected = S.settings.limit === m; sel.append(op); }
   sel.onchange = () => { S.settings.limit = +sel.value; St.save(); }; lim.append(sel);
   const mk = (label, key) => { const l = el('label', '', { text: label + ' ' }); const c = el('input', '', { type: 'checkbox' }); c.checked = !!S.settings[key]; c.onchange = () => { S.settings[key] = c.checked; St.save(); }; l.append(c); return l; };
-  const vl = el('label', '', { text: '글자 소리: ' }); const vs = el('select');
-  for (const [v, t] of [['device', '기기 한국어 음성'], ['recorded', '녹음 음성']]) { const op = el('option', '', { value: v, text: t }); op.selected = S.settings.sylVoice === v; vs.append(op); }
-  vs.onchange = () => { S.settings.sylVoice = vs.value; St.save(); }; vl.append(vs);
-  box.append(el('div', 'row', {}, [lim, mk('효과음', 'sfx'), mk('배경음악', 'bgm'), vl]));
+  box.append(el('div', 'row', {}, [lim, mk('효과음', 'sfx'), mk('배경음악', 'bgm')]));
   if (S.errors?.length) box.append(el('p', 'sm', { text: '오류 기록(개발자에게 알려 주세요): ' + S.errors.map((x) => `${x.t} ${x.w} ${x.m} ${x.s}`).join(' / ') }));
   const reset = el('button', 'pg-close danger', { text: '진행 초기화' });
   tap(reset, () => { if (confirm('모든 진행 상황을 지울까요?')) { St.reset(); location.reload(); } });

@@ -47,7 +47,6 @@ export const urls = url;
 function koVoice() {
   try { const v = speechSynthesis.getVoices(); return v.find((x) => /^ko[-_]KR/i.test(x.lang)) || v.find((x) => /^ko/i.test(x.lang)) || null; } catch { return null; }
 }
-const deviceOk = () => 'speechSynthesis' in window && !!koVoice();
 function speakFallback(text, { pitch = 1.3, rate = .85 } = {}) {
   try {
     if (!text || !('speechSynthesis' in window)) return Promise.resolve();
@@ -74,8 +73,6 @@ addEventListener('pagehide', () => { try { stopVoice(); ctx?.suspend(); } catch 
 export async function say(kind, key, fallbackText) {
   if (!ctx || window.__fast) return;
   if (document.hidden) await waitVisible();
-  // 글자·음절 소리: 설정이 '기기 음성'이고 기기에 한국어 음성이 있으면 그걸로 읽는다
-  if (kind === 'syl' && get().settings.sylVoice === 'device' && deviceOk()) { stopVoice(); return speakFallback(fallbackText || key, { pitch: 1.1, rate: .8 }); }
   const u = url[kind](key);
   const buf = await load(u);
   if (!buf) return speakFallback(fallbackText);

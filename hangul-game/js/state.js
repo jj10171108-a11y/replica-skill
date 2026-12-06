@@ -14,7 +14,7 @@ const fresh = () => ({
   stickers: {}, items: {}, equipped: null,
   chestsSinceRare: 0, lastGames: [],
   calendar: {}, giftDay: '', playLog: {}, rescued: 0,
-  settings: { sfx: true, bgm: true, limit: 20, sylVoice: 'device' },
+  settings: { sfx: true, bgm: true, limit: 20 },
 });
 
 let S;
